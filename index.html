@@ -5121,10 +5121,102 @@ body.orbiting #welcomeBanner{backdrop-filter:none;-webkit-backdrop-filter:none}
   #welcomeBanner.show .welcome-progress::after{animation-duration:.01s}
 }
 
+/* ===== AVISO DE ENTRADA: INSTALAR COMO APP (PWA) =====
+   Pantalla previa estilo Windows (acrilico + tarjeta Fluent) que
+   detecta el navegador/dispositivo real y explica como anadir
+   Windows Phone a la pantalla de inicio. En Android y en
+   Chrome/Edge de escritorio muestra el boton de descargar, que
+   usa el instalador real del navegador (beforeinstallprompt).
+   Si ya se abrio como app instalada (standalone), no aparece. */
+#pwaGate,#pwaGate *{box-sizing:border-box}
+#pwaGate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;
+  padding:18px;padding-bottom:max(18px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  background:linear-gradient(150deg,rgba(10,60,140,.34),rgba(10,108,255,.22) 55%,rgba(56,182,255,.30));
+  -webkit-backdrop-filter:blur(26px) saturate(1.45);backdrop-filter:blur(26px) saturate(1.45);
+  opacity:1;transition:opacity .38s ease;overflow:hidden}
+#pwaGate.leaving{opacity:0;pointer-events:none}
+.pwa-card{position:relative;width:min(452px,100%);max-height:calc(100dvh - 36px);overflow-y:auto;
+  background:var(--card);background:color-mix(in srgb,var(--card) 86%,transparent);
+  border:1px solid var(--glassline);border-radius:20px;
+  box-shadow:0 30px 80px rgba(3,32,84,.38),0 4px 18px rgba(3,32,84,.20);
+  padding:26px 26px 22px;animation:pwaIn .5s cubic-bezier(.2,1.25,.32,1) both}
+@keyframes pwaIn{from{opacity:0;transform:translateY(22px) scale(.965)}to{opacity:1;transform:none}}
+.pwa-close{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:15px}
+.pwa-close:hover{background:var(--card2);color:var(--ink)}
+.pwa-head{display:flex;align-items:center;gap:14px;margin-bottom:16px;padding-right:34px}
+.pwa-appicon{width:58px;height:58px;border-radius:15px;flex:none;
+  box-shadow:0 10px 24px rgba(4,50,130,.35);border:1px solid rgba(255,255,255,.5)}
+.pwa-head b{display:block;font-size:19px;font-weight:650;letter-spacing:-.01em;line-height:1.15}
+.pwa-head small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.pwa-card h1{font-size:27px;font-weight:700;letter-spacing:-.02em;margin:0 0 8px;line-height:1.12}
+.pwa-lead{margin:0 0 14px;font-size:15px;line-height:1.5;color:var(--ink)}
+.pwa-lead b{font-weight:650}
+.pwa-detect{display:flex;align-items:center;gap:9px;background:var(--card2);
+  border:1px solid var(--line);border-radius:12px;padding:10px 13px;
+  font-size:13.5px;font-weight:600;line-height:1.35;margin-bottom:16px}
+.pwa-detect i{width:9px;height:9px;border-radius:50%;background:var(--accent);flex:none;
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent)}
+.pwa-steps{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:11px}
+.pwa-steps li{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;line-height:1.45}
+.pwa-steps .n{flex:none;width:25px;height:25px;border-radius:50%;background:var(--accent);color:#fff;
+  font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.pwa-steps .glyph{display:inline-flex;vertical-align:-4px;margin:0 2px;color:var(--accent)}
+.pwa-steps .glyph svg{width:18px;height:18px}
+.pwa-steps b{font-weight:650}
+.pwa-actions{display:grid;gap:10px}
+.pwa-btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;
+  min-height:50px;border-radius:13px;font-size:15.5px;font-weight:650;padding:12px 16px;
+  transition:transform .15s ease,background .15s ease,box-shadow .15s ease}
+.pwa-btn svg{width:19px;height:19px;flex:none}
+.pwa-btn:active{transform:scale(.982)}
+.pwa-btn.primary{background:var(--accent);color:#fff;box-shadow:0 12px 26px rgba(4,60,160,.34)}
+.pwa-btn.primary:hover{filter:brightness(1.07)}
+.pwa-btn.ghost{background:var(--card2);color:var(--ink);border:1px solid var(--line)}
+.pwa-btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+.pwa-btn[hidden]{display:none}
+.pwa-note{margin:13px 2px 0;font-size:12.5px;line-height:1.45;color:var(--muted);text-align:center}
+.pwa-note.flash{color:var(--accent);font-weight:650}
+@media (max-width:480px){.pwa-card{padding:22px 19px 18px;border-radius:18px}.pwa-card h1{font-size:24px}}
+@media (prefers-reduced-motion:reduce){.pwa-card{animation:none}#pwaGate{transition:none}}
+
 </style>
 
 </head>
 <body class="unboxing">
+<!-- AVISO ANTES DE ENTRAR: instalar como app (Web App / PWA) -->
+<div id="pwaGate" role="dialog" aria-modal="true" aria-labelledby="pwaTitle">
+  <div class="pwa-card">
+    <button class="pwa-close" id="pwaClose" type="button" aria-label="Cerrar aviso">&#10005;</button>
+    <div class="pwa-head">
+      <img class="pwa-appicon" src="data:image/png;base64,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" alt="" width="58" height="58">
+      <div><b>Windows Phone</b><small>Windows 12 Mobile</small></div>
+    </div>
+    <h1 id="pwaTitle">&#161;Hola!</h1>
+    <p class="pwa-lead">Para una mejor experiencia, usa Windows Phone <b>como app</b>:
+      pantalla completa, sin las barras del navegador y con su propio icono en tu
+      pantalla de inicio.</p>
+    <p class="pwa-detect"><i aria-hidden="true"></i><span id="pwaDetect">Detectando tu navegador&#8230;</span></p>
+    <ol class="pwa-steps" id="pwaSteps"></ol>
+    <div class="pwa-actions">
+      <button class="pwa-btn primary" id="pwaInstall" type="button" hidden></button>
+      <button class="pwa-btn ghost" id="pwaWeb" type="button">Prefiero usar la versi&#243;n web</button>
+    </div>
+    <p class="pwa-note" id="pwaNote">Si ya la tienes instalada, &#225;brela desde el icono de tu pantalla de inicio.</p>
+  </div>
+</div>
+<script>
+/* Si ya entro como app instalada, el aviso ni se pinta. */
+try{
+  if(window.matchMedia('(display-mode: standalone)').matches||
+     window.matchMedia('(display-mode: fullscreen)').matches||
+     window.matchMedia('(display-mode: minimal-ui)').matches||
+     window.navigator.standalone===true){
+    var __g=document.getElementById('pwaGate');if(__g)__g.remove();
+  }
+}catch(e){}
+</script>
+
 <div id="pageWallpaper" aria-hidden="true"></div>
 <div id="deviceWrap">
   <div id="phoneShadow" aria-hidden="true"></div>
@@ -13382,6 +13474,184 @@ if(__restoredSetup){
   startUnbox();
 }
 persistNow();
+</script>
+
+<script>
+/* ===== AVISO DE ENTRADA + PWA =====
+   Detecta de verdad el navegador y el dispositivo (userAgent +
+   userAgentData + pantalla tactil para iPad), pone los pasos que
+   tocan en cada caso y, en Android / Chrome / Edge, muestra el
+   boton de descargar que dispara el instalador real del
+   navegador (beforeinstallprompt). Tambien registra el service
+   worker: sin eso Chrome nunca ofrece instalar la PWA. */
+(function(){
+  var gate=document.getElementById('pwaGate');
+  /* Registrar el service worker de la PWA (data:application/javascript;base64,LyogV2luZG93cyBQaG9uZSAtIHNlcnZpY2Ugd29ya2VyIGRlIGxhIFBXQS4KICAgRGVqYSBxdWUgQ2hyb21lIG9mcmV6Y2EgaW5zdGFsYXIvZGVzY2FyZ2FyIGxhIHdlYiB5IGd1YXJkYSB1bmEgY29waWEKICAgYmFzaWNhIHBhcmEgYWJyaXJsYSBzaW4gY29uZXhpb24uCgogICBSRUdMQSBERSBPUk8gKGVsIGJ1ZyBkZSBsb3MgU1ZHIHBlcmRpZG9zKTogZXN0ZSBhcmNoaXZvIHZpdmUgZW4KICAgYXNzZXRzLywgYXNpIHF1ZSBzdSBhbGNhbmNlIGVzIGFzc2V0cy8geSBlbCBuYXZlZ2Fkb3IgbGUgcGFzYSBUT0RBUwogICBsYXMgcGV0aWNpb25lcyBkZSBlc2EgY2FycGV0YSwgaW5jbHVpZG9zIGxvcyA5NSBpY29ub3MgZGVzY2FyZ2Fkb3MKICAgZGUgYXNzZXRzL2ljb25zLy4gTGEgdmVyc2lvbiBhbnRlcmlvciBpbnRlcmNlcHRhYmEgZXNhcyBwZXRpY2lvbmVzCiAgIChjYWNoZSBwcmltZXJvKSB5IGxvcyBpY29ub3MgZGVqYXJvbiBkZSB2ZXJzZS4gUG9yIGVzbyBhcXVpIGVsCiAgIGhhbmRsZXIgZGUgZmV0Y2ggTk8gdG9jYSBpbWFnZW5lcyBuaSBpY29ub3M6IHNpbiByZXNwb25kV2l0aCwgZWwKICAgbmF2ZWdhZG9yIGxvcyBjYXJnYSBkaXJlY3RvIGRlIGxhIHJlZCwgY29tbyBlbiBsYSB2ZXJzaW9uIGFudGlndWEuCiAgIFNvbG8gc2UgY2FjaGVhbiBsb3MgYXJjaGl2b3MgZGUgbGEgcHJvcGlhIFBXQSB5IGVsIHdhbGxwYXBlciwgY29uCiAgIHJ1dGFzIHJlbGF0aXZhcyBhIGVzdGEgY2FycGV0YSAoLi9wd2EtaWNvbi0xOTIucG5nLCBubwogICAuL2Fzc2V0cy9wd2EtaWNvbi0xOTIucG5nLCBxdWUgYXB1bnRhYmEgYSBhc3NldHMvYXNzZXRzLyB5IGZhbGxhYmEpLiAqLwpjb25zdCBDQUNIRSA9ICd3aW5kb3dzLXBob25lLXYzJzsKY29uc3QgQ09SRSA9IFsKICAnLi9tYW5pZmVzdC53ZWJtYW5pZmVzdCcsCiAgJy4vcHdhLWljb24tMTkyLnBuZycsCiAgJy4vcHdhLWljb24tNTEyLnBuZycsCiAgJy4vcHdhLWljb24tbWFza2FibGUtNTEyLnBuZycsCiAgJy4vd2FsbHBhcGVyLndlYnAnLAogICcuL3dhbGxwYXBlci1kYXJrLndlYnAnLAogICcuL3dhbGxwYXBlci1ibG9vbS1saWdodC5qcGcnLAogICcuL3dhbGxwYXBlci1ibG9vbS1kYXJrLmpwZycKXTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcignaW5zdGFsbCcsIChldmVudCkgPT4gewogIGV2ZW50LndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFKQogICAgICAudGhlbigoY2FjaGUpID0+IFByb21pc2UuYWxsU2V0dGxlZChDT1JFLm1hcCgodXJsKSA9PiBjYWNoZS5hZGQodXJsKSkpKQogICAgICAudGhlbigoKSA9PiBzZWxmLnNraXBXYWl0aW5nKCkpCiAgKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoJ2FjdGl2YXRlJywgKGV2ZW50KSA9PiB7CiAgLyogQm9ycmEgbGEgY2FjaGUgZGUgbGEgdmVyc2lvbiBxdWUgcm9tcGlhIGxvcyBpY29ub3MgKHYxKSB5IHJlY2xhbWEKICAgICBsYXMgcGFnaW5hcyBhYmllcnRhcyBwYXJhIHF1ZSBlbCBhcnJlZ2xvIGFwbGlxdWUgc2luIHJlY2FyZ2FyLiAqLwogIGV2ZW50LndhaXRVbnRpbCgKICAgIGNhY2hlcy5rZXlzKCkKICAgICAgLnRoZW4oKGtleXMpID0+IFByb21pc2UuYWxsKGtleXMuZmlsdGVyKChrKSA9PiBrICE9PSBDQUNIRSkubWFwKChrKSA9PiBjYWNoZXMuZGVsZXRlKGspKSkpCiAgICAgIC50aGVuKCgpID0+IHNlbGYuY2xpZW50cy5jbGFpbSgpKQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdmZXRjaCcsIChldmVudCkgPT4gewogIGNvbnN0IHJlcSA9IGV2ZW50LnJlcXVlc3Q7CiAgaWYgKHJlcS5tZXRob2QgIT09ICdHRVQnKSByZXR1cm47CiAgY29uc3QgdXJsID0gbmV3IFVSTChyZXEudXJsKTsKICBpZiAodXJsLm9yaWdpbiAhPT0gc2VsZi5sb2NhdGlvbi5vcmlnaW4pIHJldHVybjsKICAvKiBJY29ub3MgZSBpbWFnZW5lcyBkZSBsYSBpbnRlcmZhejogTlVOQ0EgaW50ZXJjZXB0YXIuICovCiAgaWYgKHJlcS5kZXN0aW5hdGlvbiA9PT0gJ2ltYWdlJyB8fCB1cmwucGF0aG5hbWUuaW5kZXhPZignL2ljb25zLycpICE9PSAtMSkgcmV0dXJuOwogIC8qIFNvbG8gbG9zIGFyY2hpdm9zIGRlIGxhIFBXQS93YWxscGFwZXIgc2Ugc2lydmVuIGRlIGxhIGNvcGlhCiAgICAgZ3VhcmRhZGE7IHRvZG8gbG8gZGVtYXMgdmEgZGlyZWN0byBhIGxhIHJlZC4gKi8KICBjb25zdCBuYW1lID0gdXJsLnBhdGhuYW1lLnNwbGl0KCcvJykucG9wKCk7CiAgY29uc3QgY2FjaGVhYmxlID0gQ09SRS5zb21lKCh1KSA9PiB1LnNsaWNlKDIpID09PSBuYW1lKTsKICBpZiAoIWNhY2hlYWJsZSkgcmV0dXJuOwogIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm1hdGNoKHJlcSkudGhlbigoaGl0KSA9PiBoaXQgfHwgZmV0Y2gocmVxKS50aGVuKChyZXMpID0+IHsKICAgICAgaWYgKHJlcy5vaykgewogICAgICAgIGNvbnN0IGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbigoY2FjaGUpID0+IGNhY2hlLnB1dChyZXEsIGNvcHkpKTsKICAgICAgfQogICAgICByZXR1cm4gcmVzOwogICAgfSkpCiAgKTsKfSk7Cg==). Su
+     alcance es assets/ a proposito: nunca intercepta iconos. */
+  if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
+    /* Alcance amplio si el alojamiento lo permite (controlaria la
+       pagina y Chrome ofreceria instalar); si no, alcance assets/. */
+    try{
+      navigator.serviceWorker.register('data:application/javascript;base64,LyogV2luZG93cyBQaG9uZSAtIHNlcnZpY2Ugd29ya2VyIGRlIGxhIFBXQS4KICAgRGVqYSBxdWUgQ2hyb21lIG9mcmV6Y2EgaW5zdGFsYXIvZGVzY2FyZ2FyIGxhIHdlYiB5IGd1YXJkYSB1bmEgY29waWEKICAgYmFzaWNhIHBhcmEgYWJyaXJsYSBzaW4gY29uZXhpb24uCgogICBSRUdMQSBERSBPUk8gKGVsIGJ1ZyBkZSBsb3MgU1ZHIHBlcmRpZG9zKTogZXN0ZSBhcmNoaXZvIHZpdmUgZW4KICAgYXNzZXRzLywgYXNpIHF1ZSBzdSBhbGNhbmNlIGVzIGFzc2V0cy8geSBlbCBuYXZlZ2Fkb3IgbGUgcGFzYSBUT0RBUwogICBsYXMgcGV0aWNpb25lcyBkZSBlc2EgY2FycGV0YSwgaW5jbHVpZG9zIGxvcyA5NSBpY29ub3MgZGVzY2FyZ2Fkb3MKICAgZGUgYXNzZXRzL2ljb25zLy4gTGEgdmVyc2lvbiBhbnRlcmlvciBpbnRlcmNlcHRhYmEgZXNhcyBwZXRpY2lvbmVzCiAgIChjYWNoZSBwcmltZXJvKSB5IGxvcyBpY29ub3MgZGVqYXJvbiBkZSB2ZXJzZS4gUG9yIGVzbyBhcXVpIGVsCiAgIGhhbmRsZXIgZGUgZmV0Y2ggTk8gdG9jYSBpbWFnZW5lcyBuaSBpY29ub3M6IHNpbiByZXNwb25kV2l0aCwgZWwKICAgbmF2ZWdhZG9yIGxvcyBjYXJnYSBkaXJlY3RvIGRlIGxhIHJlZCwgY29tbyBlbiBsYSB2ZXJzaW9uIGFudGlndWEuCiAgIFNvbG8gc2UgY2FjaGVhbiBsb3MgYXJjaGl2b3MgZGUgbGEgcHJvcGlhIFBXQSB5IGVsIHdhbGxwYXBlciwgY29uCiAgIHJ1dGFzIHJlbGF0aXZhcyBhIGVzdGEgY2FycGV0YSAoLi9wd2EtaWNvbi0xOTIucG5nLCBubwogICAuL2Fzc2V0cy9wd2EtaWNvbi0xOTIucG5nLCBxdWUgYXB1bnRhYmEgYSBhc3NldHMvYXNzZXRzLyB5IGZhbGxhYmEpLiAqLwpjb25zdCBDQUNIRSA9ICd3aW5kb3dzLXBob25lLXYzJzsKY29uc3QgQ09SRSA9IFsKICAnLi9tYW5pZmVzdC53ZWJtYW5pZmVzdCcsCiAgJy4vcHdhLWljb24tMTkyLnBuZycsCiAgJy4vcHdhLWljb24tNTEyLnBuZycsCiAgJy4vcHdhLWljb24tbWFza2FibGUtNTEyLnBuZycsCiAgJy4vd2FsbHBhcGVyLndlYnAnLAogICcuL3dhbGxwYXBlci1kYXJrLndlYnAnLAogICcuL3dhbGxwYXBlci1ibG9vbS1saWdodC5qcGcnLAogICcuL3dhbGxwYXBlci1ibG9vbS1kYXJrLmpwZycKXTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcignaW5zdGFsbCcsIChldmVudCkgPT4gewogIGV2ZW50LndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFKQogICAgICAudGhlbigoY2FjaGUpID0+IFByb21pc2UuYWxsU2V0dGxlZChDT1JFLm1hcCgodXJsKSA9PiBjYWNoZS5hZGQodXJsKSkpKQogICAgICAudGhlbigoKSA9PiBzZWxmLnNraXBXYWl0aW5nKCkpCiAgKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoJ2FjdGl2YXRlJywgKGV2ZW50KSA9PiB7CiAgLyogQm9ycmEgbGEgY2FjaGUgZGUgbGEgdmVyc2lvbiBxdWUgcm9tcGlhIGxvcyBpY29ub3MgKHYxKSB5IHJlY2xhbWEKICAgICBsYXMgcGFnaW5hcyBhYmllcnRhcyBwYXJhIHF1ZSBlbCBhcnJlZ2xvIGFwbGlxdWUgc2luIHJlY2FyZ2FyLiAqLwogIGV2ZW50LndhaXRVbnRpbCgKICAgIGNhY2hlcy5rZXlzKCkKICAgICAgLnRoZW4oKGtleXMpID0+IFByb21pc2UuYWxsKGtleXMuZmlsdGVyKChrKSA9PiBrICE9PSBDQUNIRSkubWFwKChrKSA9PiBjYWNoZXMuZGVsZXRlKGspKSkpCiAgICAgIC50aGVuKCgpID0+IHNlbGYuY2xpZW50cy5jbGFpbSgpKQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdmZXRjaCcsIChldmVudCkgPT4gewogIGNvbnN0IHJlcSA9IGV2ZW50LnJlcXVlc3Q7CiAgaWYgKHJlcS5tZXRob2QgIT09ICdHRVQnKSByZXR1cm47CiAgY29uc3QgdXJsID0gbmV3IFVSTChyZXEudXJsKTsKICBpZiAodXJsLm9yaWdpbiAhPT0gc2VsZi5sb2NhdGlvbi5vcmlnaW4pIHJldHVybjsKICAvKiBJY29ub3MgZSBpbWFnZW5lcyBkZSBsYSBpbnRlcmZhejogTlVOQ0EgaW50ZXJjZXB0YXIuICovCiAgaWYgKHJlcS5kZXN0aW5hdGlvbiA9PT0gJ2ltYWdlJyB8fCB1cmwucGF0aG5hbWUuaW5kZXhPZignL2ljb25zLycpICE9PSAtMSkgcmV0dXJuOwogIC8qIFNvbG8gbG9zIGFyY2hpdm9zIGRlIGxhIFBXQS93YWxscGFwZXIgc2Ugc2lydmVuIGRlIGxhIGNvcGlhCiAgICAgZ3VhcmRhZGE7IHRvZG8gbG8gZGVtYXMgdmEgZGlyZWN0byBhIGxhIHJlZC4gKi8KICBjb25zdCBuYW1lID0gdXJsLnBhdGhuYW1lLnNwbGl0KCcvJykucG9wKCk7CiAgY29uc3QgY2FjaGVhYmxlID0gQ09SRS5zb21lKCh1KSA9PiB1LnNsaWNlKDIpID09PSBuYW1lKTsKICBpZiAoIWNhY2hlYWJsZSkgcmV0dXJuOwogIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm1hdGNoKHJlcSkudGhlbigoaGl0KSA9PiBoaXQgfHwgZmV0Y2gocmVxKS50aGVuKChyZXMpID0+IHsKICAgICAgaWYgKHJlcy5vaykgewogICAgICAgIGNvbnN0IGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbigoY2FjaGUpID0+IGNhY2hlLnB1dChyZXEsIGNvcHkpKTsKICAgICAgfQogICAgICByZXR1cm4gcmVzOwogICAgfSkpCiAgKTsKfSk7Cg==',{scope:'./'})
+        .catch(function(){return navigator.serviceWorker.register('data:application/javascript;base64,LyogV2luZG93cyBQaG9uZSAtIHNlcnZpY2Ugd29ya2VyIGRlIGxhIFBXQS4KICAgRGVqYSBxdWUgQ2hyb21lIG9mcmV6Y2EgaW5zdGFsYXIvZGVzY2FyZ2FyIGxhIHdlYiB5IGd1YXJkYSB1bmEgY29waWEKICAgYmFzaWNhIHBhcmEgYWJyaXJsYSBzaW4gY29uZXhpb24uCgogICBSRUdMQSBERSBPUk8gKGVsIGJ1ZyBkZSBsb3MgU1ZHIHBlcmRpZG9zKTogZXN0ZSBhcmNoaXZvIHZpdmUgZW4KICAgYXNzZXRzLywgYXNpIHF1ZSBzdSBhbGNhbmNlIGVzIGFzc2V0cy8geSBlbCBuYXZlZ2Fkb3IgbGUgcGFzYSBUT0RBUwogICBsYXMgcGV0aWNpb25lcyBkZSBlc2EgY2FycGV0YSwgaW5jbHVpZG9zIGxvcyA5NSBpY29ub3MgZGVzY2FyZ2Fkb3MKICAgZGUgYXNzZXRzL2ljb25zLy4gTGEgdmVyc2lvbiBhbnRlcmlvciBpbnRlcmNlcHRhYmEgZXNhcyBwZXRpY2lvbmVzCiAgIChjYWNoZSBwcmltZXJvKSB5IGxvcyBpY29ub3MgZGVqYXJvbiBkZSB2ZXJzZS4gUG9yIGVzbyBhcXVpIGVsCiAgIGhhbmRsZXIgZGUgZmV0Y2ggTk8gdG9jYSBpbWFnZW5lcyBuaSBpY29ub3M6IHNpbiByZXNwb25kV2l0aCwgZWwKICAgbmF2ZWdhZG9yIGxvcyBjYXJnYSBkaXJlY3RvIGRlIGxhIHJlZCwgY29tbyBlbiBsYSB2ZXJzaW9uIGFudGlndWEuCiAgIFNvbG8gc2UgY2FjaGVhbiBsb3MgYXJjaGl2b3MgZGUgbGEgcHJvcGlhIFBXQSB5IGVsIHdhbGxwYXBlciwgY29uCiAgIHJ1dGFzIHJlbGF0aXZhcyBhIGVzdGEgY2FycGV0YSAoLi9wd2EtaWNvbi0xOTIucG5nLCBubwogICAuL2Fzc2V0cy9wd2EtaWNvbi0xOTIucG5nLCBxdWUgYXB1bnRhYmEgYSBhc3NldHMvYXNzZXRzLyB5IGZhbGxhYmEpLiAqLwpjb25zdCBDQUNIRSA9ICd3aW5kb3dzLXBob25lLXYzJzsKY29uc3QgQ09SRSA9IFsKICAnLi9tYW5pZmVzdC53ZWJtYW5pZmVzdCcsCiAgJy4vcHdhLWljb24tMTkyLnBuZycsCiAgJy4vcHdhLWljb24tNTEyLnBuZycsCiAgJy4vcHdhLWljb24tbWFza2FibGUtNTEyLnBuZycsCiAgJy4vd2FsbHBhcGVyLndlYnAnLAogICcuL3dhbGxwYXBlci1kYXJrLndlYnAnLAogICcuL3dhbGxwYXBlci1ibG9vbS1saWdodC5qcGcnLAogICcuL3dhbGxwYXBlci1ibG9vbS1kYXJrLmpwZycKXTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcignaW5zdGFsbCcsIChldmVudCkgPT4gewogIGV2ZW50LndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFKQogICAgICAudGhlbigoY2FjaGUpID0+IFByb21pc2UuYWxsU2V0dGxlZChDT1JFLm1hcCgodXJsKSA9PiBjYWNoZS5hZGQodXJsKSkpKQogICAgICAudGhlbigoKSA9PiBzZWxmLnNraXBXYWl0aW5nKCkpCiAgKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoJ2FjdGl2YXRlJywgKGV2ZW50KSA9PiB7CiAgLyogQm9ycmEgbGEgY2FjaGUgZGUgbGEgdmVyc2lvbiBxdWUgcm9tcGlhIGxvcyBpY29ub3MgKHYxKSB5IHJlY2xhbWEKICAgICBsYXMgcGFnaW5hcyBhYmllcnRhcyBwYXJhIHF1ZSBlbCBhcnJlZ2xvIGFwbGlxdWUgc2luIHJlY2FyZ2FyLiAqLwogIGV2ZW50LndhaXRVbnRpbCgKICAgIGNhY2hlcy5rZXlzKCkKICAgICAgLnRoZW4oKGtleXMpID0+IFByb21pc2UuYWxsKGtleXMuZmlsdGVyKChrKSA9PiBrICE9PSBDQUNIRSkubWFwKChrKSA9PiBjYWNoZXMuZGVsZXRlKGspKSkpCiAgICAgIC50aGVuKCgpID0+IHNlbGYuY2xpZW50cy5jbGFpbSgpKQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdmZXRjaCcsIChldmVudCkgPT4gewogIGNvbnN0IHJlcSA9IGV2ZW50LnJlcXVlc3Q7CiAgaWYgKHJlcS5tZXRob2QgIT09ICdHRVQnKSByZXR1cm47CiAgY29uc3QgdXJsID0gbmV3IFVSTChyZXEudXJsKTsKICBpZiAodXJsLm9yaWdpbiAhPT0gc2VsZi5sb2NhdGlvbi5vcmlnaW4pIHJldHVybjsKICAvKiBJY29ub3MgZSBpbWFnZW5lcyBkZSBsYSBpbnRlcmZhejogTlVOQ0EgaW50ZXJjZXB0YXIuICovCiAgaWYgKHJlcS5kZXN0aW5hdGlvbiA9PT0gJ2ltYWdlJyB8fCB1cmwucGF0aG5hbWUuaW5kZXhPZignL2ljb25zLycpICE9PSAtMSkgcmV0dXJuOwogIC8qIFNvbG8gbG9zIGFyY2hpdm9zIGRlIGxhIFBXQS93YWxscGFwZXIgc2Ugc2lydmVuIGRlIGxhIGNvcGlhCiAgICAgZ3VhcmRhZGE7IHRvZG8gbG8gZGVtYXMgdmEgZGlyZWN0byBhIGxhIHJlZC4gKi8KICBjb25zdCBuYW1lID0gdXJsLnBhdGhuYW1lLnNwbGl0KCcvJykucG9wKCk7CiAgY29uc3QgY2FjaGVhYmxlID0gQ09SRS5zb21lKCh1KSA9PiB1LnNsaWNlKDIpID09PSBuYW1lKTsKICBpZiAoIWNhY2hlYWJsZSkgcmV0dXJuOwogIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm1hdGNoKHJlcSkudGhlbigoaGl0KSA9PiBoaXQgfHwgZmV0Y2gocmVxKS50aGVuKChyZXMpID0+IHsKICAgICAgaWYgKHJlcy5vaykgewogICAgICAgIGNvbnN0IGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbigoY2FjaGUpID0+IGNhY2hlLnB1dChyZXEsIGNvcHkpKTsKICAgICAgfQogICAgICByZXR1cm4gcmVzOwogICAgfSkpCiAgKTsKfSk7Cg==');})
+        .catch(function(){});
+    }catch(e){}
+  }
+  if(!gate)return;
+
+  var ua=navigator.userAgent||'';
+  var uad=navigator.userAgentData||null;
+  var platform=(uad&&uad.platform)||navigator.platform||'';
+  var touch=navigator.maxTouchPoints||0;
+  var isIPad=/iPad/.test(ua)||(platform==='MacIntel'&&touch>1);
+  var isIPhone=/iPhone|iPod/.test(ua);
+  var isIOS=isIPad||isIPhone;
+  var isAndroid=/Android/.test(ua)||platform==='Android';
+  var isWindows=/Windows/.test(ua)||platform==='Windows';
+  var isMac=/Macintosh/.test(ua)&&!isIPad;
+  var isChromeOS=/CrOS/.test(ua);
+
+  var browser='tu navegador',kind='other';
+  if(/EdgiOS|EdgA\/|Edg\//.test(ua)){browser='Microsoft Edge';kind='edge';}
+  else if(/OPR\/|Opera/.test(ua)){browser='Opera';kind='opera';}
+  else if(/SamsungBrowser/.test(ua)){browser='Samsung Internet';kind='samsung';}
+  else if(/FxiOS|Firefox\//.test(ua)){browser='Firefox';kind='firefox';}
+  else if(/CriOS/.test(ua)){browser='Chrome';kind='chrome';}
+  else if(/Chrome\//.test(ua)){browser='Chrome';kind='chrome';}
+  else if(/Safari\//.test(ua)&&/Version\//.test(ua)){browser='Safari';kind='safari';}
+  else if(isIOS||/; wv\)/.test(ua)||/FBAN|FBAV|Instagram|Line\/|MicroMessenger/.test(ua)){
+    browser='esta app';kind='webview';
+  }else if(/Safari\//.test(ua)){browser='Safari';kind='safari';}
+
+  var device=isIPad?'tu iPad':isIPhone?'tu iPhone':
+    isAndroid?(/Mobile/.test(ua)?'tu Android':'tu tablet Android'):
+    isWindows?'tu PC con Windows':isMac?'tu Mac':
+    isChromeOS?'tu Chromebook':'tu computadora';
+
+  var G={
+    share:'<span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="m7.5 8.5 4.5-4.5 4.5 4.5"/><path d="M5 12v7a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-7"/></svg></span>',
+    plus:'<span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4.5"/><path d="M12 8.5v7M8.5 12h7"/></svg></span>',
+    dots:'<span class="glyph"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg></span>',
+    lines:'<span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4.5 7h15M4.5 12h15M4.5 17h15"/></svg></span>',
+    home:'<span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 11 8-7 8 7"/><path d="M6 9.5V20h12V9.5"/></svg></span>',
+    check:'<span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg></span>'
+  };
+  var DL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M4.5 20h15"/></svg>';
+
+  var steps=[],showInstall=false,manualNote='';
+  if(isIOS&&kind==='safari'){
+    steps=[
+      'Toca el bot\u00f3n <b>Compartir</b> '+G.share+' de Safari (el cuadro con la flecha hacia arriba).',
+      'Desliza hacia abajo y toca <b>\u00abA\u00f1adir a pantalla de inicio\u00bb</b> '+G.plus+'.',
+      'Toca <b>\u00abA\u00f1adir\u00bb</b> '+G.check+' y abre Windows Phone desde su icono: entrar\u00e1 como app, a pantalla completa.'
+    ];
+  }else if(isIOS&&kind==='webview'){
+    steps=[
+      'Toca el men\u00fa de esta app '+G.dots+' y elige <b>\u00abAbrir en Safari\u00bb</b>.',
+      'Ya en Safari, toca <b>Compartir</b> '+G.share+' (el cuadro con la flecha hacia arriba).',
+      'Toca <b>\u00abA\u00f1adir a pantalla de inicio\u00bb</b> '+G.plus+' y luego <b>\u00abA\u00f1adir\u00bb</b>.'
+    ];
+  }else if(isIOS){
+    steps=[
+      'Toca <b>Compartir</b> '+G.share+' en el men\u00fa de '+browser+'.',
+      'Toca <b>\u00abA\u00f1adir a pantalla de inicio\u00bb</b> '+G.plus+'. Si no aparece, abre esta p\u00e1gina en <b>Safari</b> y repite.',
+      'Toca <b>\u00abA\u00f1adir\u00bb</b> '+G.check+' y abre Windows Phone desde su icono.'
+    ];
+  }else if(isAndroid){
+    showInstall=true;
+    steps=[
+      'Toca <b>\u00abDescargar la app\u00bb</b> aqu\u00ed abajo y confirma <b>\u00abInstalar\u00bb</b>.',
+      'Se crear\u00e1 el icono de Windows Phone '+G.home+' y se abrir\u00e1 como una app de Android, sin barras del navegador.'
+    ];
+    manualNote='Si el instalador no se abre: toca los tres puntos (\u22ee) de '+browser+
+      ' y elige \u00abInstalar app\u00bb u \u00abA\u00f1adir a pantalla de inicio\u00bb.';
+  }else if(kind==='chrome'||kind==='edge'||kind==='opera'){
+    showInstall=true;
+    steps=[
+      'Toca <b>\u00abDescargar la app\u00bb</b> aqu\u00ed abajo y confirma <b>\u00abInstalar\u00bb</b>.',
+      'Windows Phone quedar\u00e1 instalada como app en '+device+', con su propio icono y ventana.'
+    ];
+    manualNote='Si el instalador no se abre: usa el icono de instalar de la barra de direcciones, '+
+      'o el men\u00fa de '+browser+' \u2192 \u00abInstalar Windows Phone\u00bb.';
+  }else if(isMac&&kind==='safari'){
+    steps=[
+      'Toca <b>Compartir</b> '+G.share+' en la barra de Safari.',
+      'Elige <b>\u00abA\u00f1adir al Dock\u00bb</b> '+G.plus+'.',
+      'Abre Windows Phone desde el Dock: se ver\u00e1 como una app de tu Mac.'
+    ];
+  }else if(kind==='firefox'){
+    steps=[
+      'Firefox no instala Web Apps: abre esta p\u00e1gina en <b>Chrome</b> o <b>Microsoft Edge</b> para descargarla como app.',
+      'O entra ahora mismo con la versi\u00f3n web, aqu\u00ed abajo.'
+    ];
+  }else{
+    steps=[
+      'Busca en el men\u00fa de '+browser+' '+G.dots+' la opci\u00f3n <b>\u00abInstalar app\u00bb</b> u <b>\u00abA\u00f1adir a pantalla de inicio\u00bb</b> '+G.plus+'.',
+      'O entra ahora mismo con la versi\u00f3n web, aqu\u00ed abajo.'
+    ];
+  }
+
+  document.getElementById('pwaDetect').textContent=
+    'Detectamos que est\u00e1s en '+browser+' en '+device+'.';
+  document.getElementById('pwaSteps').innerHTML=steps.map(function(t,i){
+    return '<li><span class="n">'+(i+1)+'</span><span>'+t+'</span></li>';
+  }).join('');
+
+  var installBtn=document.getElementById('pwaInstall');
+  var webBtn=document.getElementById('pwaWeb');
+  var note=document.getElementById('pwaNote');
+  if(showInstall){
+    installBtn.hidden=false;
+    installBtn.innerHTML=DL+'<span>Descargar la app</span>';
+  }else{
+    webBtn.classList.remove('ghost');webBtn.classList.add('primary');
+  }
+
+  var deferred=null;
+  window.addEventListener('beforeinstallprompt',function(e){
+    e.preventDefault();deferred=e;
+    if(installBtn.hidden){
+      installBtn.hidden=false;
+      installBtn.innerHTML=DL+'<span>Descargar la app</span>';
+      webBtn.classList.remove('primary');webBtn.classList.add('ghost');
+    }
+  });
+  window.addEventListener('appinstalled',function(){
+    deferred=null;
+    installBtn.hidden=false;installBtn.disabled=true;
+    installBtn.innerHTML=G.check.replace('glyph','')+'<span>App instalada</span>';
+    note.textContent='\u00a1Listo! Abre Windows Phone desde su nuevo icono.';
+    note.classList.add('flash');
+  });
+
+  installBtn.addEventListener('click',function(){
+    if(deferred){
+      var p=deferred;deferred=null;
+      /* BeforeInstallPromptEvent: abre el instalador real del navegador */
+      var openInstaller=p.prompt.bind(p);openInstaller();
+      if(p.userChoice)p.userChoice.then(function(choice){
+        if(choice&&choice.outcome==='accepted'){
+          installBtn.disabled=true;
+          installBtn.innerHTML='<span>Instalando\u2026</span>';
+        }
+      }).catch(function(){});
+    }else if(manualNote){
+      note.textContent=manualNote;
+      note.classList.add('flash');
+      note.scrollIntoView({block:'nearest',behavior:'smooth'});
+    }
+  });
+
+  function enter(){
+    gate.classList.add('leaving');
+    setTimeout(function(){if(gate.parentNode)gate.remove();},420);
+  }
+  webBtn.addEventListener('click',enter);
+  document.getElementById('pwaClose').addEventListener('click',enter);
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&document.body.contains(gate))enter();
+  });
+})();
 </script>
 </body>
 </html>
