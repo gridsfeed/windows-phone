@@ -5798,6 +5798,269 @@ body.book-animating #foldBtn,body.book-animating #foldPanelBtn{
   #floatingVertical,.fv-music-card,.fv-music-mini{transition-duration:.01s}
 }
 
+/* ===== Book abierto: la hora y la huella viven en la mitad
+   derecha, nunca sobre el pliegue. Miden lo mismo en pixeles que
+   cerrado (los cqw se parten a la mitad) y su centro queda en el
+   75% del ancho, lejos de la bisagra del centro. ===== */
+body.book-open .bigclock,body.book-open #lock .bigclock,
+body.book-open #home .bigclock{box-sizing:border-box;width:50%;
+  margin-left:50%;padding-right:16.5cqw}
+html[data-clock-style="linea"] body.book-open .bigclock,
+html[data-clock-style="fino"] body.book-open .bigclock,
+html[data-clock-style="redondo"] body.book-open .bigclock,
+html[data-clock-style="digital"] body.book-open .bigclock,
+html[data-clock-style="futuro"] body.book-open .bigclock,
+html[data-clock-style="contorno"] body.book-open .bigclock,
+html[data-clock-style="serif"] body.book-open .bigclock{padding-right:0}
+html[data-clock-style="linea"] body.book-open .bigclock .hh,
+html[data-clock-style="linea"] body.book-open .bigclock .mm,
+html[data-clock-style="linea"] body.book-open .bigclock .colon,
+html[data-clock-style="contorno"] body.book-open .bigclock .hh,
+html[data-clock-style="contorno"] body.book-open .bigclock .mm,
+html[data-clock-style="contorno"] body.book-open .bigclock .colon{font-size:8.75cqw}
+html[data-clock-style="serif"] body.book-open .bigclock .hh,
+html[data-clock-style="serif"] body.book-open .bigclock .mm{font-size:12cqw}
+html[data-clock-style="clasico"] body.book-open .bigclock .hh,
+html[data-clock-style="clasico"] body.book-open .bigclock .mm{font-size:13.5cqw}
+html[data-clock-style="digital"] body.book-open .bigclock .ss{font-size:3.75cqw}
+body.book-open #lock .lockic{left:75%;top:6.4cqw}
+body.book-open .bigdate{width:50%;margin-left:50%}
+body.book-open #lockFingerprint{width:10.25cqw;height:10.25cqw;
+  margin-left:50%;margin-bottom:1.75cqw}
+body.book-open #lockFingerprint svg.fp-svg{width:6.8cqw;height:6.8cqw}
+body.book-open .swipehint{margin-left:50%;font-size:1.95cqw;
+  margin-bottom:calc(7.5cqw + env(safe-area-inset-bottom,0px))}
+body.book-open .swipehint [data-icon] svg,
+body.book-open .swipehint [data-icon] img.ic{width:2.7cqw;height:2.7cqw}
+body.book-open #carrier{left:50%}
+/* El PIN entero pasa a la mitad derecha, a su tamano de siempre:
+   avatar, campo, teclado y huella quedan fuera del pliegue. */
+body.book-open .pincard{left:50%;right:0;max-width:none;margin:0;
+  padding:calc(6cqw + env(safe-area-inset-top,0px)) 20px
+    calc(2.5cqw + env(safe-area-inset-bottom,0px))}
+body.book-open .pinavatar{width:12cqw;height:12cqw}
+body.book-open .pinname{margin-top:2cqw;font-size:3.5cqw;max-width:44cqw}
+body.book-open .pincard h2{margin-top:.8cqw;font-size:2.05cqw}
+body.book-open .pincard p{margin-top:.7cqw;max-width:40cqw;font-size:1.8cqw}
+body.book-open .pinfield{width:39cqw;height:5.7cqw;margin-top:2.4cqw}
+body.book-open .pinfield-text{font-size:2.35cqw}
+body.book-open .pinfield-go{width:5cqw;height:4.25cqw}
+body.book-open .pinfield-go svg{width:2.4cqw;height:2.4cqw}
+body.book-open .pinerr{min-height:2.4cqw;margin-top:.7cqw;font-size:1.8cqw}
+body.book-open .pincard .pinpad{width:36cqw;margin-top:.4cqw;gap:1.1cqw}
+body.book-open .pincard .pinpad button{height:6.7cqw;font-size:3cqw}
+body.book-open .pincard .pinpad button [data-icon] svg,
+body.book-open .pincard .pinpad button [data-icon] img.ic{
+  width:3.25cqw;height:3.25cqw}
+body.book-open .pincard .pinpad [data-pin-key="back"] [data-icon] img.ic{
+  width:3.7cqw;height:3.7cqw}
+body.book-open .pinfingerwrap{margin-top:2.2cqw}
+body.book-open #pinSheet #fingerprint{width:8cqw;height:8cqw}
+body.book-open #pinSheet #fingerprint svg.fp-svg{width:5.4cqw;height:5.4cqw}
+body.book-open .pinfingercap{margin-top:.9cqw;font-size:1.75cqw}
+body.book-open .pinfoot{margin-top:1.7cqw}
+body.book-open .pinfoot button{font-size:1.9cqw}
+/* Always On: la hora tambien en la mitad derecha */
+body.book-open #aod{padding-top:9.5cqw}
+body.book-open .aod-time{font-size:10.5cqw;margin-left:50%}
+body.book-open .aod-date{margin-left:50%}
+body.book-open .aod-notifs{width:50%;margin-left:50%}
+body.book-open .aod-batt{margin-left:50%}
+
+/* ===== Pliegue de verdad: una mitad gira sobre la bisagra =====
+   Durante el giro se pinta un escenario con tres copias vivas del
+   telefono: la mitad interior izquierda quieta, la tapa cerrada
+   (con su pantalla de siempre) y, detras de la tapa, la mitad
+   interior derecha. La tapa gira 180 grados sobre la bisagra del
+   centro, con su grosor, su sombra sobre la otra mitad y la luz
+   cambiando segun el angulo, como un libro de verdad. */
+body.book-folding #flipWrap{visibility:hidden}
+/* El pliegue aparece y desaparece con el aterrizaje, sin fundido
+   posterior sobre el telefono ya cerrado o ya abierto. */
+#bookCrease,#backCrease{transition:none}
+#foldStage{position:absolute;z-index:4;pointer-events:none;
+  perspective:1900px;transform-style:preserve-3d;will-change:transform}
+#foldStage *{animation:none!important;transition:none!important}
+.fold-left{position:absolute;left:0;top:0;width:50%;height:100%;
+  overflow:hidden;border-radius:38px 7px 7px 38px;background:var(--bgB);
+  box-shadow:0 44px 96px rgba(0,32,96,.42),0 10px 28px rgba(0,32,96,.30)}
+.fold-panel{position:absolute;left:0;top:0;width:50%;height:100%;
+  transform-origin:100% 50%;transform-style:preserve-3d;
+  will-change:transform}
+.fold-face{position:absolute;inset:0;overflow:hidden;background:var(--bgB);
+  backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.fold-face.cover{border-radius:38px 7px 7px 38px;
+  box-shadow:-22px 0 38px rgba(3,25,70,.30)}
+.fold-face.inner{border-radius:7px 38px 38px 7px;transform:rotateY(180deg);
+  box-shadow:22px 0 38px rgba(3,25,70,.30)}
+.fold-clone{position:absolute!important;top:0!important;right:auto!important;
+  bottom:auto!important;margin:0!important;transform:none!important;
+  visibility:visible!important;pointer-events:none!important}
+.fold-shade{position:absolute;inset:0;z-index:140;pointer-events:none;opacity:0}
+.fold-face.cover .fold-shade{
+  background:linear-gradient(90deg,rgba(2,12,34,.58),
+    rgba(2,12,34,.14) 55%,rgba(255,255,255,.22))}
+.fold-face.inner .fold-shade{
+  background:linear-gradient(270deg,rgba(2,12,34,.58),
+    rgba(2,12,34,.14) 55%,rgba(255,255,255,.22))}
+.fold-cast{position:absolute;left:0;top:0;width:50%;height:100%;z-index:3;
+  pointer-events:none;opacity:0;border-radius:38px 7px 7px 38px;
+  background:linear-gradient(270deg,rgba(2,14,40,.62),
+    rgba(2,14,40,.18) 42%,transparent 78%)}
+.fold-hinge{position:absolute;left:50%;top:0;width:20px;height:100%;
+  margin-left:-10px;z-index:2;pointer-events:none;opacity:0;
+  border-radius:10px;transform:translateZ(-4px);
+  background:linear-gradient(90deg,transparent,rgba(10,25,55,.42) 30%,
+    rgba(255,255,255,.55) 50%,rgba(10,25,55,.42) 70%,transparent)}
+.fold-edge{position:absolute;left:0;top:4px;bottom:4px;
+  width:var(--fold-thick,24px);transform-origin:0 50%;
+  transform:rotateY(90deg);backface-visibility:visible;
+  -webkit-backface-visibility:visible;border-radius:6px;
+  background:linear-gradient(90deg,
+    color-mix(in srgb,var(--frame,#d8d5cc) 52%,#0b1018),
+    color-mix(in srgb,var(--frame,#d8d5cc) 82%,#ffffff) 30%,
+    var(--frame,#d8d5cc) 55%,
+    color-mix(in srgb,var(--frame,#d8d5cc) 60%,#0b1018));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),
+    inset 0 -1px 0 rgba(0,0,0,.28)}
+body[data-case]:not([data-case="none"]) .fold-edge{
+  background:linear-gradient(90deg,
+    color-mix(in srgb,var(--case-edge,#cfd8e4) 52%,#0b1018),
+    color-mix(in srgb,var(--case-edge,#cfd8e4) 84%,#ffffff) 30%,
+    var(--case-edge,#cfd8e4) 55%,
+    color-mix(in srgb,var(--case-edge,#cfd8e4) 62%,#0b1018))}
+/* La tapa del escenario se ve CERRADA aunque el cuerpo ya este en
+   modo abierto para las mitades interiores: se le devuelven las
+   medidas y columnas del telefono cerrado. */
+.fold-stage .fold-cover #bookCrease,
+.fold-stage .fold-cover #backCrease{opacity:0!important}
+.fold-stage .fold-cover #phone{border-radius:38px 8px 8px 38px;
+  --fv-left:6.4cqw;--fv-top:5.6cqw;--fv-w:12.4cqw;--fv-h:35.5cqw;
+  --fv-safe:44.6cqw;--fv-clear:22.6cqw}
+body[data-case]:not([data-case="none"]) .fold-stage .fold-cover #phone{
+  border-radius:40px 9px 9px 40px}
+.fold-stage .fold-cover #home{padding-top:26cqw}
+.fold-stage .fold-cover #lock{padding-top:16.8cqw}
+.fold-stage .fold-cover #home .clockgap{height:38cqw}
+.fold-stage .fold-cover .pingrid,
+.fold-stage .fold-cover .homerow{
+  grid-template-columns:repeat(4,minmax(0,1fr))}
+.fold-stage .fold-cover .storegrid,
+.fold-stage .fold-cover .instgrid{
+  grid-template-columns:repeat(2,minmax(0,1fr))}
+.fold-stage .fold-cover .filegrid{grid-template-columns:repeat(3,1fr)}
+.fold-stage .fold-cover .accgrid{
+  grid-template-columns:repeat(3,minmax(0,1fr))}
+.fold-stage .fold-cover #accGrid{
+  grid-template-columns:repeat(4,minmax(0,1fr))}
+.fold-stage .fold-cover .soc-rb-grid{grid-template-columns:1fr 1fr}
+.fold-stage .fold-cover .soc-profile-grid{grid-template-columns:repeat(3,1fr)}
+.fold-stage .fold-cover .oobe-card{max-width:372px}
+.fold-stage .fold-cover .setup-choice-card{max-width:372px;
+  margin-left:0;margin-right:0}
+.fold-stage .fold-cover #floatingVertical.music-open{
+  width:82cqw;height:82cqw;border-radius:9cqw}
+.fold-stage .fold-cover .bigclock{width:auto;margin-left:0;
+  padding-right:33%}
+.fold-stage .fold-cover #lock .bigclock{width:100%}
+html[data-clock-style="linea"] .fold-stage .fold-cover .bigclock,
+html[data-clock-style="fino"] .fold-stage .fold-cover .bigclock,
+html[data-clock-style="redondo"] .fold-stage .fold-cover .bigclock,
+html[data-clock-style="digital"] .fold-stage .fold-cover .bigclock,
+html[data-clock-style="futuro"] .fold-stage .fold-cover .bigclock,
+html[data-clock-style="contorno"] .fold-stage .fold-cover .bigclock,
+html[data-clock-style="serif"] .fold-stage .fold-cover .bigclock{
+  padding-right:0}
+.fold-stage .fold-cover .bigclock .hh,
+.fold-stage .fold-cover .bigclock .mm{font-size:26.5cqw}
+html[data-clock-style="linea"] .fold-stage .fold-cover .bigclock .hh,
+html[data-clock-style="linea"] .fold-stage .fold-cover .bigclock .mm,
+html[data-clock-style="linea"] .fold-stage .fold-cover .bigclock .colon,
+html[data-clock-style="contorno"] .fold-stage .fold-cover .bigclock .hh,
+html[data-clock-style="contorno"] .fold-stage .fold-cover .bigclock .mm,
+html[data-clock-style="contorno"] .fold-stage .fold-cover .bigclock .colon{
+  font-size:17.5cqw}
+html[data-clock-style="fino"] .fold-stage .fold-cover .bigclock .hh,
+html[data-clock-style="fino"] .fold-stage .fold-cover .bigclock .mm,
+html[data-clock-style="fino"] .fold-stage .fold-cover .bigclock .colon{
+  font-size:19.5cqw}
+html[data-clock-style="redondo"] .fold-stage .fold-cover .bigclock .hh,
+html[data-clock-style="redondo"] .fold-stage .fold-cover .bigclock .mm,
+html[data-clock-style="redondo"] .fold-stage .fold-cover .bigclock .colon{
+  font-size:17cqw}
+html[data-clock-style="digital"] .fold-stage .fold-cover .bigclock .hh,
+html[data-clock-style="digital"] .fold-stage .fold-cover .bigclock .mm,
+html[data-clock-style="digital"] .fold-stage .fold-cover .bigclock .colon{
+  font-size:15.5cqw}
+html[data-clock-style="digital"] .fold-stage .fold-cover .bigclock .ss{
+  font-size:7.5cqw}
+html[data-clock-style="futuro"] .fold-stage .fold-cover .bigclock .hh,
+html[data-clock-style="futuro"] .fold-stage .fold-cover .bigclock .mm,
+html[data-clock-style="futuro"] .fold-stage .fold-cover .bigclock .colon{
+  font-size:16.5cqw}
+html[data-clock-style="serif"] .fold-stage .fold-cover .bigclock .hh,
+html[data-clock-style="serif"] .fold-stage .fold-cover .bigclock .mm{
+  font-size:24cqw}
+html[data-clock-style="clasico"] .fold-stage .fold-cover .bigclock .hh,
+html[data-clock-style="clasico"] .fold-stage .fold-cover .bigclock .mm{
+  font-size:27cqw}
+.fold-stage .fold-cover #lock .lockic{left:50%;top:12.8cqw}
+.fold-stage .fold-cover .bigdate{width:auto;margin-left:0}
+.fold-stage .fold-cover #lockFingerprint{width:20.5cqw;height:20.5cqw;
+  margin-left:0;margin-bottom:3.5cqw}
+.fold-stage .fold-cover #lockFingerprint svg.fp-svg{
+  width:13.6cqw;height:13.6cqw}
+.fold-stage .fold-cover .swipehint{margin-left:0;font-size:3.9cqw;
+  margin-bottom:calc(15cqw + env(safe-area-inset-bottom,0px))}
+.fold-stage .fold-cover .swipehint [data-icon] svg,
+.fold-stage .fold-cover .swipehint [data-icon] img.ic{
+  width:5.4cqw;height:5.4cqw}
+.fold-stage .fold-cover #carrier{left:0}
+.fold-stage .fold-cover .pincard{left:0;right:0;max-width:none;margin:0;
+  padding:calc(12cqw + env(safe-area-inset-top,0px)) 20px
+    calc(5cqw + env(safe-area-inset-bottom,0px))}
+.fold-stage .fold-cover .pinavatar{width:24cqw;height:24cqw}
+.fold-stage .fold-cover .pinname{margin-top:4cqw;font-size:7cqw;
+  max-width:88cqw}
+.fold-stage .fold-cover .pincard h2{margin-top:1.6cqw;font-size:4.1cqw}
+.fold-stage .fold-cover .pincard p{margin-top:1.4cqw;max-width:80cqw;
+  font-size:3.6cqw}
+.fold-stage .fold-cover .pinfield{width:78cqw;height:11.4cqw;margin-top:4.8cqw}
+.fold-stage .fold-cover .pinfield-text{font-size:4.7cqw}
+.fold-stage .fold-cover .pinfield-go{width:10cqw;height:8.5cqw}
+.fold-stage .fold-cover .pinfield-go svg{width:4.8cqw;height:4.8cqw}
+.fold-stage .fold-cover .pinerr{min-height:4.8cqw;margin-top:1.4cqw;
+  font-size:3.6cqw}
+.fold-stage .fold-cover .pincard .pinpad{width:72cqw;margin-top:.8cqw;
+  gap:2.2cqw}
+.fold-stage .fold-cover .pincard .pinpad button{height:13.4cqw;
+  font-size:6cqw}
+.fold-stage .fold-cover .pincard .pinpad button [data-icon] svg,
+.fold-stage .fold-cover .pincard .pinpad button [data-icon] img.ic{
+  width:6.5cqw;height:6.5cqw}
+.fold-stage .fold-cover .pincard .pinpad [data-pin-key="back"] [data-icon] img.ic{
+  width:7.4cqw;height:7.4cqw}
+.fold-stage .fold-cover .pinfingerwrap{margin-top:4.4cqw}
+.fold-stage .fold-cover #pinSheet #fingerprint{width:16cqw;height:16cqw}
+.fold-stage .fold-cover #pinSheet #fingerprint svg.fp-svg{
+  width:10.8cqw;height:10.8cqw}
+.fold-stage .fold-cover .pinfingercap{margin-top:1.8cqw;font-size:3.5cqw}
+.fold-stage .fold-cover .pinfoot{margin-top:3.4cqw}
+.fold-stage .fold-cover .pinfoot button{font-size:3.8cqw}
+.fold-stage .fold-cover #aod{padding-top:19cqw}
+.fold-stage .fold-cover .aod-time{font-size:21cqw;margin-left:0}
+.fold-stage .fold-cover .aod-date{margin-left:0}
+.fold-stage .fold-cover .aod-notifs{width:100%;margin-left:0}
+.fold-stage .fold-cover .aod-batt{margin-left:0}
+.fold-stage .fold-cover #backHalf{width:100%}
+.fold-stage .fold-cover #phoneBack{border-radius:38px 8px 8px 38px}
+.fold-stage .fold-cover #flashGlow{
+  background:radial-gradient(64cqw 64cqw at 39.3% 7.2%,
+    rgba(255,246,200,.38),transparent 65%)}
+.fold-stage .fold-cover #caseDetails .case-corner{
+  width:16cqw;height:16cqw}
+.fold-stage .fold-cover #caseDetails .case-mold-line{inset:1.15cqw}
+
 /* ===== Windows Phone 3 Gen: como un iPhone 16, pero Windows =====
    Cuerpo todo redondeado (sin el corte recto de la derecha del
    2 Gen), pildora de camaras vertical arriba a la izquierda con
@@ -14936,6 +15199,14 @@ function hwFlip(toBack){
     if(e.pointerType==='mouse'&&e.button!==0)return;
     if(e.target.closest('.hwbtn,#sideTray,input,textarea,select,'+
       '#winKeyboard,#paintCanvasWrap,[data-no-orbit]'))return;
+    /* En el Book, los bordes son el marco invisible para abrirlo y
+       cerrarlo con el dedo: ese arrastre no gira el telefono. */
+    if(document.body.classList.contains('book-folding'))return;
+    if(hw.gen==='book'){
+      const fr=$('#flipWrap'),r=fr&&fr.getBoundingClientRect();
+      if(r&&e.clientY>=r.top-8&&e.clientY<=r.bottom+8&&
+         (e.clientX-r.left<44||r.right-e.clientX<44))return;
+    }
     drag={id:e.pointerId,x:e.clientX,y:e.clientY,ry:hwRy,rx:hwRx,
       orbiting:false,lastX:e.clientX,lastT:performance.now(),vel:0};
   },{passive:true});
@@ -15255,73 +15526,278 @@ function closeInside(){$('#insidePanel').classList.remove('open');}
     hwToggleTray(false);hwFlip(true);
   });
 
-  /* Abrir/cerrar el Book CON animacion de libro: el tamano, el
-     zoom de pantallas chicas, la Floating vertical y la mitad
-     trasera de la camara se mueven juntos cuadro a cuadro, asi
-     nada salta (antes la proporcion cambiaba de golpe y en el
-     telefono el zoom se partia a la mitad en un solo cuadro). */
-  let bookAnimToken=0;
-  const FV_CLOSED={left:6.4,top:5.6,w:12.4,h:35.5,safe:44.6,clear:22.6};
-  const FV_OPEN={left:3.2,top:2.8,w:6.2,h:17.8,safe:22.3,clear:11.3};
-  function setBookOpen(open,done){
-    if(hw.gen!=='book'){if(done)done();return;}
-    if(!!hw.bookOpen===!!open){hwApply();hwSave();if(done)done();return;}
-    const wrap=$('#flipWrap'),phone=$('#phone'),back=$('#phoneBack'),
-          half=$('#backHalf'),root=document.documentElement;
-    const reduced=window.matchMedia&&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if(!wrap||!phone||reduced){
-      hw.bookOpen=open;hwApply();hwSave();if(done)done();return;
+  /* Abrir/cerrar el Book como un libro de verdad: la mitad
+     derecha gira 180 grados sobre la bisagra del centro. La tapa
+     que gira lleva la pantalla cerrada por fuera y la mitad
+     interior derecha por dentro; la mitad interior izquierda se
+     queda quieta y recibe la sombra de la tapa al pasar. Nada se
+     estira: el ancho que se ve es el que deja la geometria del
+     giro, con su grosor en el borde libre y la luz cambiando
+     segun el angulo. Tambien se abre y se cierra deslizando el
+     dedo en cualquiera de los dos bordes, como un marco invisible:
+     hacia afuera abre, hacia adentro cierra, y al soltar se
+     acomoda abierto o cerrado segun donde quede y la velocidad. */
+  let bookAnimToken=0,bookStage=null;
+  const bookReduced=()=>!!(window.matchMedia&&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  function bookClone(source,w,h,left){
+    const c=source.cloneNode(true);
+    c.classList.add('fold-clone');
+    c.setAttribute('aria-hidden','true');
+    try{c.inert=true;}catch(e){}
+    c.style.width=w+'px';c.style.height=h+'px';c.style.left=left+'px';
+    const srcEls=source.querySelectorAll('*'),dstEls=c.querySelectorAll('*');
+    for(let i=0;i<srcEls.length&&i<dstEls.length;i++){
+      const s=srcEls[i],d=dstEls[i];
+      if(s.scrollTop||s.scrollLeft){d.scrollTop=s.scrollTop;d.scrollLeft=s.scrollLeft;}
+      if(s.tagName==='INPUT'||s.tagName==='TEXTAREA'||s.tagName==='SELECT'){
+        d.value=s.value;if('checked' in s)d.checked=s.checked;
+      }
+      if(s.tagName==='IFRAME'){d.removeAttribute('src');d.style.visibility='hidden';}
+      if(s.tagName==='VIDEO'){d.removeAttribute('src');d.removeAttribute('autoplay');}
+      if(s.tagName==='CANVAS'&&s.width&&s.height){
+        try{d.getContext('2d').drawImage(s,0,0);}catch(e){}
+      }
     }
+    return c;
+  }
+  function buildBookStage(startP){
+    const wrap=$('#flipWrap'),deviceWrap=$('#deviceWrap');
+    const source=hwFlipped?$('#phoneBack'):$('#phone');
+    if(!wrap||!deviceWrap||!source)return null;
+    /* Medir cerrado y abierto sin pintar entre medias, para que la
+       tapa nazca exactamente del tamano del telefono cerrado (en
+       pantallas chicas el zoom de ajuste cambia al abrir). Sin
+       transicion de ancho: si no, se mide el tamano de partida. */
+    wrap.classList.add('no-anim');
+    hw.bookOpen=false;hwApply();
+    const closedRect=wrap.getBoundingClientRect();
+    hw.bookOpen=true;hwApply();
+    const openRect=wrap.getBoundingClientRect();
+    const openW=wrap.offsetWidth,openH=wrap.offsetHeight,half=openW/2;
+    if(!openW||!openH)return null;
+    const zoom=(openRect.width/openW)||1;
+    const s0=Math.max(.4,Math.min(2.6,closedRect.width/((half)*zoom)||1));
+    const stage=document.createElement('div');
+    stage.id='foldStage';stage.className='fold-stage';
+    stage.setAttribute('aria-hidden','true');
+    stage.style.width=openW+'px';stage.style.height=openH+'px';
+    stage.style.left=(wrap.offsetLeft+half)+'px';
+    stage.style.top=(wrap.offsetTop+openH/2)+'px';
+    try{
+      const thick=getComputedStyle(wrap).getPropertyValue('--thick');
+      if(thick)stage.style.setProperty('--fold-thick',thick.trim());
+    }catch(e){}
+    stage.innerHTML=
+      '<div class="fold-left"></div>'+
+      '<div class="fold-cast"></div>'+
+      '<div class="fold-hinge"></div>'+
+      '<div class="fold-panel">'+
+        '<div class="fold-face cover"></div>'+
+        '<div class="fold-face inner"></div>'+
+        '<div class="fold-edge"></div>'+
+      '</div>';
+    const leftBox=stage.querySelector('.fold-left');
+    const coverFace=stage.querySelector('.fold-face.cover');
+    const innerFace=stage.querySelector('.fold-face.inner');
+    leftBox.appendChild(bookClone(source,openW,openH,0));
+    coverFace.appendChild(bookClone(source,half,openH,0));
+    innerFace.appendChild(bookClone(source,openW,openH,-half));
+    [coverFace,innerFace].forEach(face=>{
+      const shade=document.createElement('div');
+      shade.className='fold-shade';face.appendChild(shade);
+    });
+    deviceWrap.appendChild(stage);
+    wrap.classList.remove('no-anim');
+    document.body.classList.add('book-folding','book-animating');
+    bookStage={
+      el:stage,panel:stage.querySelector('.fold-panel'),
+      coverShade:coverFace.querySelector('.fold-shade'),
+      innerShade:innerFace.querySelector('.fold-shade'),
+      cast:stage.querySelector('.fold-cast'),
+      hinge:stage.querySelector('.fold-hinge'),
+      openW:openW,half:half,s0:s0,progress:startP
+    };
+    paintBookStage(startP);
+    return bookStage;
+  }
+  function paintBookStage(p){
+    const st=bookStage;if(!st)return;
+    st.progress=p;
+    const pc=Math.max(0,Math.min(1,p));
+    const sin=Math.sin(pc*Math.PI);
+    st.panel.style.transform='rotateY('+(p*180).toFixed(2)+'deg)';
+    /* La caja que se ve (mitad quieta + tapa girando) se mantiene
+       centrada: la bisagra se corre como al abrir un libro en la
+       mano, y el conjunto se acerca un poco al pasar de canto. */
+    const freeX=st.half-st.half*Math.cos(pc*Math.PI);
+    const bboxRight=Math.max(st.half,freeX);
+    const tx=st.half-bboxRight/2;
+    const scale=Math.pow(st.s0,1-pc)*(1+0.035*sin);
+    st.el.style.transform='translate(-50%,-50%) translateX('+
+      (tx*scale).toFixed(1)+'px) scale('+scale.toFixed(4)+')'+
+      ' rotateY('+(-5*sin).toFixed(2)+'deg)'+
+      ' rotateX('+(2*sin).toFixed(2)+'deg)';
+    st.coverShade.style.opacity=(0.85*sin).toFixed(3);
+    st.innerShade.style.opacity=(0.8*sin).toFixed(3);
+    st.cast.style.opacity=(0.9*sin).toFixed(3);
+    st.hinge.style.opacity=(0.35+0.65*sin).toFixed(3);
+    const sh=$('#phoneShadow');
+    if(sh){
+      const wRatio=bboxRight/st.openW;
+      sh.style.transform='translateX(0px) scaleX('+
+        (0.35+0.65*wRatio).toFixed(3)+') scaleY('+
+        (0.8+0.2*sin).toFixed(3)+')';
+      sh.style.opacity=(0.55+0.35*sin).toFixed(3);
+    }
+  }
+  function finishBookStage(open,done){
+    bookAnimToken++;
+    if(bookStage){bookStage.el.remove();bookStage=null;}
+    document.body.classList.remove('book-folding','book-animating');
+    /* Aterrizaje seco: el telefono real aparece ya de su tamano,
+       sin que la transicion de ancho lo encoja despues. */
+    const wrap=$('#flipWrap');
+    if(wrap)wrap.classList.add('no-anim');
+    hw.bookOpen=!!open;hwApply();hwSave();
+    if(wrap){void wrap.offsetWidth;wrap.classList.remove('no-anim');}
+    if(window.__fitPhone)window.__fitPhone();
+    const sh=$('#phoneShadow');
+    if(sh){sh.style.transform='';sh.style.opacity='';hwPaint3d();}
+    if(done)done();
+  }
+  function animateBookTo(open,done,velocity){
+    const st=bookStage;
+    if(!st){finishBookStage(open,done);return;}
+    const target=open?1:0,from=st.progress,dist=Math.abs(target-from);
+    if(dist<0.001){paintBookStage(target);finishBookStage(open,done);return;}
     const token=++bookAnimToken;
-    const startW=wrap.offsetWidth,startH=wrap.offsetHeight;
-    const startPhoneW=phone.offsetWidth;
-    const startBackW=back?back.offsetWidth:startW;
-    const startFit=parseFloat(
-      getComputedStyle(root).getPropertyValue('--fit'))||1;
-    hw.bookOpen=open;hwApply();hwSave();
-    const endW=wrap.offsetWidth,endH=wrap.offsetHeight;
-    const endPhoneW=phone.offsetWidth;
-    const endBackW=back?back.offsetWidth:endW;
-    const endFit=parseFloat(
-      getComputedStyle(root).getPropertyValue('--fit'))||1;
-    if(Math.abs(endW-startW)<2&&Math.abs(endH-startH)<2){
-      if(done)done();return;
-    }
-    const fvFrom=open?FV_CLOSED:FV_OPEN,fvTo=open?FV_OPEN:FV_CLOSED;
-    const halfFrom=startBackW*(open?1:.5),halfTo=endBackW*(open?.5:1);
-    document.body.classList.add('book-animating');
-    wrap.style.width=startW+'px';wrap.style.height=startH+'px';
-    if(half)half.style.width=halfFrom+'px';
-    const DUR=880,t0=performance.now();
-    const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+    let dur=Math.max(260,Math.min(980,980*dist));
+    if(velocity)dur=Math.max(220,Math.min(dur,dist/Math.max(.6,Math.abs(velocity))*1000));
+    const t0=performance.now(),dir=target>from?1:-1;
+    /* Bisagra con resistencia: arranca despacio (se despega el
+       iman), gira con peso y aterriza suave, con un rebote
+       minusculo al llegar, como una tapa de verdad. */
+    const ease=t=>t<.5?8*t*t*t*t:1-Math.pow(-2*t+2,4)/2;
     const frame=now=>{
-      if(token!==bookAnimToken)return;
-      const t=Math.min(1,(now-t0)/DUR),e=ease(t);
-      wrap.style.width=(startW+(endW-startW)*e)+'px';
-      wrap.style.height=(startH+(endH-startH)*e)+'px';
-      if(half)half.style.width=(halfFrom+(halfTo-halfFrom)*e)+'px';
-      if(startFit!==endFit)
-        root.style.setProperty('--fit',
-          (startFit+(endFit-startFit)*e).toFixed(4));
-      const pw=startPhoneW+(endPhoneW-startPhoneW)*e;
-      Object.keys(fvFrom).forEach(k=>{
-        const px=(fvFrom[k]*startPhoneW/100)+
-          ((fvTo[k]*endPhoneW/100)-(fvFrom[k]*startPhoneW/100))*e;
-        phone.style.setProperty('--fv-'+k,px.toFixed(2)+'px');
-      });
+      if(token!==bookAnimToken||!bookStage)return;
+      const t=Math.min(1,(now-t0)/dur);
+      let p=from+(target-from)*ease(t);
+      if(t>0.82&&t<1)p+=dir*Math.sin((t-0.82)/0.18*Math.PI)*0.012;
+      paintBookStage(p);
       if(t<1){requestAnimationFrame(frame);return;}
-      wrap.style.width='';wrap.style.height='';
-      if(half)half.style.width='';
-      Object.keys(fvFrom).forEach(k=>
-        phone.style.removeProperty('--fv-'+k));
-      document.body.classList.remove('book-animating');
-      if(window.__fitPhone)window.__fitPhone();
-      if(done)done();
+      paintBookStage(target);
+      finishBookStage(open,done);
     };
     requestAnimationFrame(frame);
   }
+  function setBookOpen(open,done){
+    if(hw.gen!=='book'){if(done)done();return;}
+    open=!!open;
+    if(bookStage){animateBookTo(open,done);return;}
+    if(!!hw.bookOpen===open){hwApply();hwSave();if(done)done();return;}
+    if(bookReduced()){
+      hw.bookOpen=open;hwApply();hwSave();if(done)done();return;
+    }
+    /* Si va girado, primero se acomoda de frente o de espaldas y
+       luego se dobla: la bisagra siempre gira de frente al ojo. */
+    const face=hwFlipped?180:0;
+    let diff=((hwRy-face)%360+540)%360-180;
+    if(Math.abs(diff)>3||Math.abs(hwRx)>3||hwOrbiting){
+      hwFlip(hwFlipped);
+      setTimeout(()=>setBookOpen(open,done),320);
+      return;
+    }
+    const st=buildBookStage(hw.bookOpen?1:0);
+    if(!st){
+      hw.bookOpen=open;hwApply();hwSave();if(done)done();return;
+    }
+    animateBookTo(open,done);
+  }
   window.__setBookOpen=setBookOpen;
+
+  /* Marco invisible: deslizar el dedo en cualquiera de los dos
+     bordes abre o cierra el Book siguiendo el dedo. Hacia afuera
+     abre y hacia adentro cierra, en los dos lados; un toque sin
+     deslizar sigue siendo un toque normal de la pantalla. */
+  (function bookEdgeDrag(){
+    const deviceWrap=$('#deviceWrap');if(!deviceWrap)return;
+    let drag=null,suppressClickUntil=0;
+    deviceWrap.addEventListener('click',e=>{
+      if(Date.now()<suppressClickUntil){
+        e.preventDefault();e.stopPropagation();
+      }
+    },true);
+    deviceWrap.addEventListener('pointerdown',e=>{
+      if(hw.gen!=='book'||bookReduced())return;
+      if(document.body.classList.contains('unboxing'))return;
+      if(e.pointerType==='mouse'&&e.button!==0)return;
+      if(e.target.closest('.hwbtn,#sideTray,input,textarea,select,'+
+        '#winKeyboard,#paintCanvasWrap,[data-no-orbit]'))return;
+      const wrap=$('#flipWrap');if(!wrap)return;
+      const r=wrap.getBoundingClientRect();
+      if(e.clientY<r.top-8||e.clientY>r.bottom+8)return;
+      const fromLeft=e.clientX-r.left,fromRight=r.right-e.clientX;
+      if(fromLeft>=44&&fromRight>=44)return;
+      drag={id:e.pointerId,x:e.clientX,y:e.clientY,
+        side:fromLeft<=fromRight?'left':'right',
+        startP:bookStage?bookStage.progress:(hw.bookOpen?1:0),
+        wasOpen:!!hw.bookOpen,active:false,
+        travel:Math.max(150,r.width*0.55),
+        lastP:bookStage?bookStage.progress:(hw.bookOpen?1:0),
+        lastT:performance.now(),vel:0};
+    },{passive:true});
+    window.addEventListener('pointermove',e=>{
+      if(!drag||e.pointerId!==drag.id)return;
+      const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+      if(!drag.active){
+        if(Math.abs(dx)<11)return;
+        if(Math.abs(dx)<Math.abs(dy)*0.9){drag=null;return;}
+        const face=hwFlipped?180:0;
+        let diff=((hwRy-face)%360+540)%360-180;
+        if(Math.abs(diff)>14||hwOrbiting){drag=null;return;}
+        if(!bookStage&&!buildBookStage(drag.startP)){drag=null;return;}
+        bookAnimToken++; /* el dedo manda sobre la animacion */
+        drag.active=true;
+        document.body.classList.add('book-folding','book-animating');
+        if(hw.vibrate&&navigator.vibrate){
+          try{navigator.vibrate(6);}catch(err){}
+        }
+      }
+      e.preventDefault();
+      const outward=drag.side==='right'?dx:-dx;
+      let p=drag.startP+outward/drag.travel;
+      /* Goma suave si se pasa de abierto o de cerrado */
+      if(p>1)p=1+(p-1)*0.18;
+      if(p<0)p=p*0.18;
+      const now=performance.now(),dt=Math.max(1,now-drag.lastT);
+      drag.vel=drag.vel*0.7+((p-drag.lastP)/dt*1000)*0.3;
+      drag.lastP=p;drag.lastT=now;
+      paintBookStage(p);
+    },{passive:false});
+    const endDrag=e=>{
+      if(!drag||e.pointerId!==drag.id)return;
+      const wasActive=drag.active,vel=drag.vel,wasOpen=drag.wasOpen;
+      drag=null;
+      if(!wasActive||!bookStage)return;
+      suppressClickUntil=Date.now()+420;
+      const p=Math.max(0,Math.min(1,bookStage.progress));
+      const open=(p+vel*0.16)>0.5;
+      animateBookTo(open,()=>{
+        if(open!==wasOpen){
+          toast(open?HW_T.foldOpenedMsg:HW_T.foldClosedMsg);
+          if(hw.vibrate&&navigator.vibrate){
+            try{navigator.vibrate(12);}catch(err){}
+          }
+        }
+      },vel);
+    };
+    window.addEventListener('pointerup',endDrag);
+    window.addEventListener('pointercancel',endDrag);
+    window.addEventListener('resize',()=>{
+      if(bookStage&&!drag)finishBookStage(bookStage.progress>0.5);
+    });
+  })();
 
   const toggleFold=()=>{
     if(hw.gen!=='book')return;
@@ -15991,27 +16467,43 @@ persistNow();
     plus:'<span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4.5"/><path d="M12 8.5v7M8.5 12h7"/></svg></span>',
     dots:'<span class="glyph"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg></span>',
     lines:'<span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4.5 7h15M4.5 12h15M4.5 17h15"/></svg></span>',
+    shrink:'<span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-label="Tres rayitas que se achican de arriba para abajo"><path d="M3.5 6.5h17M6 12h12M8.5 17.5h7"/></svg></span>',
     home:'<span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 11 8-7 8 7"/><path d="M6 9.5V20h12V9.5"/></svg></span>',
     check:'<span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg></span>'
   };
   var DL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M4.5 20h15"/></svg>';
 
   var steps=[],showInstall=false,manualNote='';
+  /* La primera indicacion tiene dos versiones: en iPad se toca
+     directo el boton de compartir, y en iPhone primero se toca el
+     icono de las 3 rayitas que se achican de arriba para abajo y
+     luego Compartir. */
+  var shareStep=isIPhone
+    ?'Toca '+G.shrink+' y luego toca <b>Compartir</b> '+G.share+'.'
+    :'Toca en el bot\u00f3n de <b>Compartir</b> '+G.share+
+      ' (el cuadro con la flecha hacia arriba).';
   if(isIOS&&kind==='safari'){
     steps=[
-      'Toca el bot\u00f3n <b>Compartir</b> '+G.share+' de Safari (el cuadro con la flecha hacia arriba).',
+      shareStep,
       'Desliza hacia abajo y toca <b>\u00abA\u00f1adir a pantalla de inicio\u00bb</b> '+G.plus+'.',
       'Toca <b>\u00abA\u00f1adir\u00bb</b> '+G.check+' y abre Windows Phone desde su icono: entrar\u00e1 como app, a pantalla completa.'
     ];
   }else if(isIOS&&kind==='webview'){
     steps=[
       'Toca el men\u00fa de esta app '+G.dots+' y elige <b>\u00abAbrir en Safari\u00bb</b>.',
-      'Ya en Safari, toca <b>Compartir</b> '+G.share+' (el cuadro con la flecha hacia arriba).',
+      'Ya en Safari: '+(isIPhone
+        ?'toca '+G.shrink+' y luego toca <b>Compartir</b> '+G.share+'.'
+        :'toca en el bot\u00f3n de <b>Compartir</b> '+G.share+
+          ' (el cuadro con la flecha hacia arriba).'),
       'Toca <b>\u00abA\u00f1adir a pantalla de inicio\u00bb</b> '+G.plus+' y luego <b>\u00abA\u00f1adir\u00bb</b>.'
     ];
   }else if(isIOS){
     steps=[
-      'Toca <b>Compartir</b> '+G.share+' en el men\u00fa de '+browser+'.',
+      isIPhone
+        ?'Toca '+G.shrink+' y luego toca <b>Compartir</b> '+G.share+
+          ' en el men\u00fa de '+browser+'.'
+        :'Toca en el bot\u00f3n de <b>Compartir</b> '+G.share+
+          ' en el men\u00fa de '+browser+'.',
       'Toca <b>\u00abA\u00f1adir a pantalla de inicio\u00bb</b> '+G.plus+'. Si no aparece, abre esta p\u00e1gina en <b>Safari</b> y repite.',
       'Toca <b>\u00abA\u00f1adir\u00bb</b> '+G.check+' y abre Windows Phone desde su icono.'
     ];
