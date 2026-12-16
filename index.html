@@ -5557,53 +5557,119 @@ body.book-open .pincard{max-width:430px;margin-left:auto;margin-right:auto}
 #pwaGate,#pwaGate *{box-sizing:border-box}
 #pwaGate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;
   padding:18px;padding-bottom:max(18px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
-  background:linear-gradient(150deg,rgba(10,60,140,.34),rgba(10,108,255,.22) 55%,rgba(56,182,255,.30));
-  -webkit-backdrop-filter:blur(26px) saturate(1.45);backdrop-filter:blur(26px) saturate(1.45);
+  font-family:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif;
+  background:
+    radial-gradient(58% 46% at 82% 12%,rgba(0,183,255,.55),transparent 68%),
+    radial-gradient(52% 52% at 12% 88%,rgba(0,90,200,.50),transparent 70%),
+    radial-gradient(40% 38% at 68% 82%,rgba(124,77,255,.34),transparent 70%),
+    linear-gradient(145deg,#0a4ea8 0%,#0a6ed1 46%,#19a7e8 100%);
   opacity:1;transition:opacity .38s ease;overflow:hidden}
+/* El logo de Windows, grande y de cristal, como fondo Bloom */
+.pwa-panes-bg{position:absolute;right:-70px;top:50%;width:min(46vw,430px);
+  aspect-ratio:1;transform:translateY(-50%) rotate(-4deg);
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;pointer-events:none}
+.pwa-panes-bg i{border-radius:10px;
+  background:linear-gradient(150deg,rgba(255,255,255,.30),rgba(160,215,255,.10));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),
+    inset 0 0 0 1px rgba(255,255,255,.22)}
 #pwaGate.leaving{opacity:0;pointer-events:none}
-.pwa-card{position:relative;width:min(452px,100%);max-height:calc(100dvh - 36px);overflow-y:auto;
-  background:var(--card);background:color-mix(in srgb,var(--card) 86%,transparent);
-  border:1px solid var(--glassline);border-radius:20px;
-  box-shadow:0 30px 80px rgba(3,32,84,.38),0 4px 18px rgba(3,32,84,.20);
-  padding:26px 26px 22px;animation:pwaIn .5s cubic-bezier(.2,1.25,.32,1) both}
+/* La ventana: acrilico Fluent, como una app de Windows */
+.pwa-card{position:relative;width:min(470px,100%);max-height:calc(100dvh - 36px);
+  overflow-y:auto;border-radius:14px;color:var(--ink);
+  background:color-mix(in srgb,var(--card) 84%,transparent);
+  -webkit-backdrop-filter:blur(30px) saturate(1.6);
+  backdrop-filter:blur(30px) saturate(1.6);
+  border:1px solid var(--glassline);
+  box-shadow:0 32px 84px rgba(0,24,72,.48),0 4px 18px rgba(0,24,72,.26);
+  animation:pwaIn .5s cubic-bezier(.2,1.25,.32,1) both}
 @keyframes pwaIn{from{opacity:0;transform:translateY(22px) scale(.965)}to{opacity:1;transform:none}}
-.pwa-close{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:10px;
-  display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:15px}
-.pwa-close:hover{background:var(--card2);color:var(--ink)}
-.pwa-head{display:flex;align-items:center;gap:14px;margin-bottom:16px;padding-right:34px}
-.pwa-appicon{width:58px;height:58px;border-radius:15px;flex:none;
-  box-shadow:0 10px 24px rgba(4,50,130,.35);border:1px solid rgba(255,255,255,.5)}
-.pwa-head b{display:block;font-size:19px;font-weight:650;letter-spacing:-.01em;line-height:1.15}
+.win-panes{display:grid;grid-template-columns:1fr 1fr;gap:2px;flex:none}
+.win-panes i{background:linear-gradient(150deg,#35b6ff,#0067c0);border-radius:1.5px}
+/* Barra de titulo de la ventana */
+.pwa-titlebar{display:flex;align-items:center;gap:9px;height:42px;
+  padding:0 4px 0 15px;border-bottom:1px solid var(--line);
+  font-size:12.5px;font-weight:600;color:var(--muted)}
+.pwa-titlebar .win-panes{width:15px;height:15px}
+.pwa-titlebar>span:nth-child(2){white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis}
+.pwa-winbtns{margin-left:auto;display:flex;align-items:stretch;height:100%}
+.pwa-winbtns i,.pwa-close{width:46px;display:flex;align-items:center;
+  justify-content:center;font-style:normal;font-size:12px;color:var(--muted)}
+.pwa-close{border-radius:0 13px 0 0;transition:background .15s,color .15s}
+.pwa-close:hover{background:#c42b1c;color:#fff}
+.pwa-body{padding:22px 26px 20px}
+.pwa-head{display:flex;align-items:center;gap:14px;margin-bottom:15px}
+.pwa-appicon{width:54px;height:54px;border-radius:12px;flex:none;
+  box-shadow:0 8px 20px rgba(4,50,130,.32);border:1px solid rgba(255,255,255,.5)}
+.pwa-head b{display:block;font-size:17px;font-weight:650;line-height:1.15}
 .pwa-head small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
-.pwa-card h1{font-size:27px;font-weight:700;letter-spacing:-.02em;margin:0 0 8px;line-height:1.12}
-.pwa-lead{margin:0 0 14px;font-size:15px;line-height:1.5;color:var(--ink)}
+.pwa-card h1{font-size:31px;font-weight:600;letter-spacing:-.015em;
+  margin:0 0 9px;line-height:1.12}
+.pwa-lead{margin:0 0 15px;font-size:15px;line-height:1.55;color:var(--ink)}
 .pwa-lead b{font-weight:650}
-.pwa-detect{display:flex;align-items:center;gap:9px;background:var(--card2);
-  border:1px solid var(--line);border-radius:12px;padding:10px 13px;
-  font-size:13.5px;font-weight:600;line-height:1.35;margin-bottom:16px}
-.pwa-detect i{width:9px;height:9px;border-radius:50%;background:var(--accent);flex:none;
-  box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent)}
-.pwa-steps{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:11px}
-.pwa-steps li{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;line-height:1.45}
-.pwa-steps .n{flex:none;width:25px;height:25px;border-radius:50%;background:var(--accent);color:#fff;
-  font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
+/* Barra de informacion, como las de Configuracion de Windows */
+.pwa-detect{display:flex;align-items:center;gap:10px;margin-bottom:14px;
+  background:color-mix(in srgb,var(--accent) 11%,var(--card));
+  border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);
+  border-radius:8px;padding:10px 13px;
+  font-size:13.5px;font-weight:600;line-height:1.35}
+.pwa-detect i{flex:none;width:19px;height:19px;border-radius:50%;
+  background:var(--accent);color:#fff;font-style:normal;font-size:12px;
+  font-weight:700;display:flex;align-items:center;justify-content:center}
+.pwa-detect i::after{content:"i"}
+.pwa-steps{list-style:none;margin:0 0 17px;padding:0;display:grid;gap:8px}
+.pwa-steps li{display:flex;gap:12px;align-items:flex-start;
+  background:color-mix(in srgb,var(--card2) 62%,transparent);
+  border:1px solid var(--line);border-radius:10px;padding:11px 13px;
+  font-size:14.5px;line-height:1.45}
+.pwa-steps .n{flex:none;width:24px;height:24px;border-radius:7px;
+  background:linear-gradient(150deg,#1b8bf0,#0067c0);color:#fff;
+  font-size:13px;font-weight:700;display:flex;align-items:center;
+  justify-content:center;margin-top:1px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
 .pwa-steps .glyph{display:inline-flex;vertical-align:-4px;margin:0 2px;color:var(--accent)}
 .pwa-steps .glyph svg{width:18px;height:18px}
 .pwa-steps b{font-weight:650}
-.pwa-actions{display:grid;gap:10px}
+.pwa-actions{display:grid;gap:9px}
 .pwa-btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;
-  min-height:50px;border-radius:13px;font-size:15.5px;font-weight:650;padding:12px 16px;
+  min-height:48px;border-radius:7px;font-size:15px;font-weight:600;
+  font-family:inherit;padding:12px 16px;cursor:pointer;
   transition:transform .15s ease,background .15s ease,box-shadow .15s ease}
 .pwa-btn svg{width:19px;height:19px;flex:none}
 .pwa-btn:active{transform:scale(.982)}
-.pwa-btn.primary{background:var(--accent);color:#fff;box-shadow:0 12px 26px rgba(4,60,160,.34)}
-.pwa-btn.primary:hover{filter:brightness(1.07)}
-.pwa-btn.ghost{background:var(--card2);color:var(--ink);border:1px solid var(--line)}
+.pwa-btn.primary{background:linear-gradient(180deg,#0a6ed1,#005a9e);color:#fff;
+  border:1px solid rgba(0,60,120,.35);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 24px rgba(4,60,160,.32)}
+.pwa-btn.primary:hover{filter:brightness(1.08)}
+.pwa-btn.ghost{background:color-mix(in srgb,var(--card) 78%,transparent);
+  color:var(--ink);border:1px solid var(--line);
+  box-shadow:inset 0 -1px 0 rgba(20,40,80,.14)}
 .pwa-btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
 .pwa-btn[hidden]{display:none}
 .pwa-note{margin:13px 2px 0;font-size:12.5px;line-height:1.45;color:var(--muted);text-align:center}
 .pwa-note.flash{color:var(--accent);font-weight:650}
-@media (max-width:480px){.pwa-card{padding:22px 19px 18px;border-radius:18px}.pwa-card h1{font-size:24px}}
+/* La barra de tareas de Windows, abajo de la ventana */
+.pwa-taskbar{display:flex;align-items:center;gap:10px;height:54px;
+  padding:0 14px;border-top:1px solid var(--line);
+  background:color-mix(in srgb,var(--card) 58%,transparent)}
+.pwa-taskbar .win-panes{width:22px;height:22px;margin-left:auto}
+.pwa-search{display:flex;align-items:center;gap:8px;width:172px;height:34px;
+  padding:0 13px;border-radius:99px;font-size:13px;color:var(--muted);
+  background:color-mix(in srgb,var(--card) 82%,#ffffff);
+  border:1px solid var(--line);
+  box-shadow:inset 0 1px 3px rgba(20,40,80,.10)}
+.pwa-search svg{width:15px;height:15px;flex:none}
+.pwa-tray{margin-left:auto;display:flex;align-items:center;gap:11px;
+  color:var(--muted)}
+.pwa-tray svg{width:16px;height:16px}
+.pwa-clock{text-align:right;line-height:1.15;font-variant-numeric:tabular-nums}
+.pwa-clock b{display:block;font-size:12.5px;font-weight:600;color:var(--ink)}
+.pwa-clock small{display:block;font-size:11px}
+@media (max-width:480px){
+  .pwa-body{padding:19px 19px 17px}.pwa-card h1{font-size:26px}
+  .pwa-search{width:104px}.pwa-tray svg{display:none}
+  .pwa-panes-bg{right:-130px;opacity:.7}
+}
 @media (prefers-reduced-motion:reduce){.pwa-card{animation:none}#pwaGate{transition:none}}
 
 /* ===== MUSICA DE VERDAD + FLOATING VERTICAL REPRODUCTOR +
@@ -6254,24 +6320,24 @@ body.gen3 #hwCamControl{display:block}
    esta ahi mismo, en la parte de arriba del panel. --- */
 body.gen3 #hwTrayBtn{left:50%;right:auto;top:100%;width:104px;height:34px;
   margin:-7px 0 0;transform:translateX(-50%);z-index:9}
-body.gen3 #hwTrayBtn .bf{display:none}
+body.gen3 #hwTrayBtn .bf,body.next1 #hwTrayBtn .bf{display:none}
 .tray-handle{display:none}
-body.gen3 .tray-handle{display:flex;align-items:center;justify-content:center;
+body.gen3 .tray-handle,body.next1 .tray-handle{display:flex;align-items:center;justify-content:center;
   gap:9px;width:100%;height:100%;border-radius:99px;
   background:linear-gradient(180deg,#5aa2ff,#0a5cff 55%,#063f9e);
   box-shadow:0 6px 18px rgba(0,60,180,.45),inset 0 1px 0 rgba(255,255,255,.55)}
-body.gen3 .tray-handle .usb-slot{width:34px;height:11px;border-radius:6px;
+body.gen3 .tray-handle .usb-slot,body.next1 .tray-handle .usb-slot{width:34px;height:11px;border-radius:6px;
   background:#04060a;position:relative;flex:none;
   box-shadow:inset 0 0 0 2px rgba(255,255,255,.28),
     inset 0 3px 5px rgba(0,0,0,.9)}
-body.gen3 .tray-handle .usb-slot::after{content:"";position:absolute;
+body.gen3 .tray-handle .usb-slot::after,body.next1 .tray-handle .usb-slot::after{content:"";position:absolute;
   left:50%;top:50%;width:20px;height:3px;transform:translate(-50%,-50%);
   border-radius:2px;background:#39434f}
-body.gen3 .tray-handle .tray-chev2{width:8px;height:8px;flex:none;
+body.gen3 .tray-handle .tray-chev2,body.next1 .tray-handle .tray-chev2{width:8px;height:8px;flex:none;
   border-right:2.5px solid #fff;border-bottom:2.5px solid #fff;
   transform:translateY(-2px) rotate(45deg);
   transition:transform .4s cubic-bezier(.32,.72,.24,1)}
-body.gen3.tray-open .tray-handle .tray-chev2{
+body.gen3.tray-open .tray-handle .tray-chev2,body.next1.tray-open .tray-handle .tray-chev2{
   transform:translateY(2px) rotate(225deg)}
 body.gen3 #sideTrayClip{left:4%;right:4%;top:100%;bottom:auto;width:auto;
   height:0;transition:height .58s cubic-bezier(.32,.72,.24,1)}
@@ -6339,30 +6405,288 @@ body.gen3.phone-fullscreen #hwDock.dock-awake{transform:none}
     transition-duration:.01s}
 }
 
+
+/* ===== Windows Phone Next Gen 1: el 2 Gen con mejoras =====
+   La camara flotante ahora es el Panel flotante: mas agrandado,
+   decorable (color, textura, sticker y tamano) y avisa lo que
+   el telefono esta haciendo con UN solo icono, el de eso que
+   esta pasando. El panel es completo, de abajo hacia arriba,
+   con 9 funciones y abajo los puertos Lightning y USB-C del
+   mismo tamano que el puerto normal, con un adaptador fisico
+   que se conecta en cualquiera de los dos.
+   Por dentro es el mismo sistema del 2 Gen (data-gen="13"),
+   con la clase next1 encima. La Gen 3 se queda como esta. */
+body.next1 #phone{--fv-left:5.8cqw;--fv-top:5.2cqw;
+  --fv-w:calc(16.5cqw*var(--pf-scale,1));--fv-h:calc(57cqw*var(--pf-scale,1));
+  --fv-safe:calc(8.7cqw + 57cqw*var(--pf-scale,1));
+  --fv-clear:calc(9cqw + 16.5cqw*var(--pf-scale,1))}
+body.next1 #floatingVertical{background:var(--pf-bg,#000)}
+body.next1 #floatingVertical .fv-lens{top:11cqw;width:43cqw;height:43cqw}
+body.next1 #floatingVertical .fv-status{width:50cqw;height:50cqw}
+body.next1 #fvWifi{top:62cqw}
+body.next1 #fvBattery{top:116cqw}
+body.next1 #home{padding-top:calc(var(--fv-safe)*.64)}
+body.next1 #lock{padding-top:calc(var(--fv-safe)*.52)}
+body.next1 #lock .bigclock,body.next1 #home .bigclock{
+  padding-left:var(--fv-clear)}
+/* Piel decorable del Panel flotante: textura + sticker */
+.pf-skin{position:absolute;inset:0;display:none;pointer-events:none}
+body.next1 .pf-skin{display:block}
+body.next1[data-pf-tex="brillo"] .pf-skin{
+  background:linear-gradient(115deg,rgba(255,255,255,.34) 0%,
+    rgba(255,255,255,.05) 34%,transparent 52%,
+    rgba(255,255,255,.16) 78%,transparent 100%)}
+body.next1[data-pf-tex="mate"] .pf-skin{opacity:.5;
+  background-image:repeating-linear-gradient(0deg,
+    rgba(255,255,255,.05) 0 1px,transparent 1px 3px),
+    repeating-linear-gradient(90deg,rgba(0,0,0,.06) 0 1px,transparent 1px 3px)}
+body.next1[data-pf-tex="carbono"] .pf-skin{opacity:.55;
+  background-image:
+    linear-gradient(45deg,rgba(255,255,255,.13) 25%,transparent 25%,
+      transparent 75%,rgba(255,255,255,.13) 75%),
+    linear-gradient(45deg,rgba(0,0,0,.22) 25%,transparent 25%,
+      transparent 75%,rgba(0,0,0,.22) 75%);
+  background-size:14cqw 14cqw;background-position:0 0,7cqw 7cqw}
+body.next1[data-pf-tex="puntos"] .pf-skin{
+  background-image:radial-gradient(rgba(255,255,255,.34) 2.6cqw,
+    transparent 3.2cqw);
+  background-size:17cqw 17cqw;background-position:4cqw 6cqw}
+body.next1[data-pf-tex="rayas"] .pf-skin{
+  background-image:repeating-linear-gradient(135deg,
+    rgba(255,255,255,.15) 0 5cqw,transparent 5cqw 12cqw)}
+.pf-sticker{position:absolute;right:-3cqw;top:148cqw;width:34cqw;height:34cqw;
+  display:none;pointer-events:none;z-index:4;transform:rotate(12deg);
+  filter:drop-shadow(0 3cqw 5cqw rgba(0,0,0,.45))}
+body.next1:not([data-pf-sticker="ninguno"]) .pf-sticker{display:block}
+.pf-sticker svg{width:100%;height:100%;display:block}
+/* Avisa lo que esta haciendo: UN solo icono, el de lo que esta
+   pasando ahora. Nada de tablero con todos los iconos: si no
+   esta haciendo nada, no aparece ninguno. */
+.pf-acts{display:none}
+body.next1 .pf-acts{display:flex;position:absolute;left:50%;
+  transform:translateX(-50%);top:172cqw;z-index:2;
+  align-items:flex-start;justify-content:center;pointer-events:none;
+  transition:opacity .25s ease}
+.pf-act{display:none;width:58cqw;flex-direction:column;align-items:center;
+  gap:5cqw;padding:9cqw 2cqw 8cqw;border-radius:16cqw;
+  background:rgba(255,255,255,.16);
+  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.30),
+    0 6cqw 18cqw rgba(0,0,0,.35)}
+.pf-act img.ic{width:40cqw;height:40cqw}
+.pf-act::after{content:attr(data-label);font-size:12.5cqw;font-weight:650;
+  line-height:1.1;color:#fff;text-align:center;
+  text-shadow:0 1px 4px rgba(0,0,0,.55)}
+.pf-act.on{display:flex;animation:pfPop .38s cubic-bezier(.22,1.35,.36,1) both}
+@keyframes pfPop{from{opacity:0;transform:translateY(10cqw) scale(.82)}
+  to{opacity:1;transform:none}}
+.pf-act[data-pf="record"]{background:rgba(220,38,38,.34);
+  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.42),
+    0 0 18cqw rgba(255,60,60,.55)}
+#floatingVertical.music .pf-acts,#floatingVertical.music-open .pf-acts,
+#floatingVertical.vol .pf-acts{opacity:0;pointer-events:none}
+body.next1 #floatingVertical.music-open{width:82cqw;height:82cqw}
+
+/* ===== Panel completo de abajo hacia arriba =====
+   Sale por el borde inferior y sube sobre el telefono,
+   agrandandose hasta ocupar mas de la mitad: 9 funciones y,
+   abajo del todo, el borde con los puertos. Los puertos miden
+   lo mismo que el puerto normal del telefono (38x10) y el
+   adaptador es una pieza de verdad: vive en su hueco, se mueve
+   hasta el puerto, gira su punta (Lightning o USB-C) y se mete.
+   Nada cambia por arte de magia. */
+body.next1 #sideTrayClip{left:2.2%;right:2.2%;top:auto;bottom:1.1%;
+  width:auto;height:0;z-index:7;overflow:hidden;
+  transition:height .62s cubic-bezier(.32,.72,.24,1)}
+body.next1.tray-open #sideTrayClip{width:auto;height:55.5%}
+body.next1 #sideTray{left:0;right:0;top:auto;bottom:0;width:100%;height:100%;
+  display:flex;flex-direction:column;padding:14px 14px 12px;
+  border-radius:28px 28px 36px 36px;border:1px solid rgba(20,30,50,.16);
+  background:linear-gradient(168deg,var(--body1,#fff),var(--body2,#e8e6df));
+  box-shadow:0 -18px 48px rgba(0,32,96,.42),
+    inset 0 1px 0 rgba(255,255,255,.7);
+  transform:translateY(104%) scale(.985);transform-origin:50% 100%;
+  transition:transform .62s cubic-bezier(.32,.72,.24,1),visibility 0s linear .62s}
+body.next1.tray-open #sideTray{transform:none;
+  transition:transform .62s cubic-bezier(.32,.72,.24,1),visibility 0s}
+body.next1.tray-open:not(.unboxing) #deviceWrap{transform:none}
+/* La pastilla de abajo que lo abre y lo cierra */
+body.next1 #hwTrayBtn{left:50%;right:auto;top:100%;width:124px;height:30px;
+  margin:-6px 0 0;transform:translateX(-50%);z-index:9}
+body.next1 #hwTrayBtn:active{transform:translateX(-50%) scale(.96)}
+body.next1.phone-fullscreen #hwTrayBtn{margin-top:-36px}
+body.next1.phone-fullscreen.tray-open #hwTrayBtn{opacity:0;pointer-events:none}
+/* Cabecera del panel */
+.np-head{display:none}
+body.next1 .np-head{display:flex;align-items:center;gap:9px;flex:none;
+  padding:2px 2px 11px;color:var(--body-ink,#16283f)}
+.np-head .np-logo{width:21px;height:21px;display:flex;flex:none}
+.np-head .np-logo img.ic{width:100%;height:100%}
+.np-head b{font-size:16px;font-weight:700;letter-spacing:.01em}
+.np-head small{margin-left:auto;font-size:11.5px;font-weight:600;
+  color:color-mix(in srgb,var(--body-ink,#16283f) 62%,transparent);
+  text-align:right;line-height:1.25;max-width:56%}
+#npClose{flex:none;width:32px;height:32px;min-height:0;border-radius:9px;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.5);border:1px solid rgba(20,30,50,.12)}
+#npClose img.ic{width:15px;height:15px}
+#npClose:active{transform:scale(.92)}
+/* Las 9 funciones */
+.np-only{display:none}
+body.next1 .np-only{display:flex}
+body.next1 .tray-grid{grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-template-rows:repeat(3,1fr);gap:9px}
+body.next1 .tray-tile{justify-content:center;padding:8px 4px;
+  border-radius:17px;font-size:12.5px;gap:7px}
+body.next1 .tray-tile [data-icon] img.ic{width:29px;height:29px}
+/* Abajo: el borde con los puertos, del tamano del puerto normal */
+.np-ports{display:none}
+body.next1 .np-ports{display:block;position:relative;flex:none;
+  height:126px;margin-top:11px}
+.np-edge{position:absolute;left:0;right:0;top:0;height:50px;z-index:2;
+  display:flex;align-items:flex-start;justify-content:space-between;
+  padding:9px 26px 0;border-radius:15px;
+  background:linear-gradient(180deg,
+    color-mix(in srgb,var(--frame,#d8d5cc) 88%,#ffffff),
+    var(--frame,#d8d5cc) 45%,
+    color-mix(in srgb,var(--frame,#d8d5cc) 72%,#0b1018));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.75),
+    inset 0 -2px 5px rgba(10,20,40,.28),0 5px 14px rgba(0,32,96,.20)}
+.np-holes{flex:none;width:44px;height:10px;margin-top:1px;
+  background-image:radial-gradient(circle at 5px 50%,#070b12 2.4px,
+    rgba(255,255,255,.30) 2.9px,transparent 3.5px);
+  background-size:11px 10px;background-repeat:repeat-x}
+.np-port{display:flex;flex-direction:column;align-items:center;gap:4px;
+  min-height:0;padding:0 6px;background:none;border:0;cursor:pointer}
+.np-port small{font-size:10.5px;font-weight:700;letter-spacing:.03em;
+  color:color-mix(in srgb,var(--body-ink,#16283f) 78%,transparent);
+  line-height:1}
+.np-port.on small{color:var(--accent,#0a5cff)}
+/* Exactamente el mismo tamano que .edge .usbport, el normal */
+.np-slot{position:relative;display:block;width:38px;height:10px;
+  border-radius:6px;background:#04060a;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.20),
+    inset 0 3px 5px rgba(0,0,0,.9),0 1px 0 rgba(255,255,255,.25)}
+.np-slot::after{content:"";position:absolute;left:50%;top:50%;
+  width:22px;height:3px;transform:translate(-50%,-50%);
+  border-radius:2px;background:#39434f}
+.np-slot.lightning{border-radius:3px}
+.np-slot.lightning::after{width:26px;height:4px;border-radius:1px;
+  background:repeating-linear-gradient(90deg,#e8c766 0 3px,#7a6420 3px 5px)}
+.np-port.on .np-slot{box-shadow:inset 0 0 0 2px rgba(120,190,255,.85),
+  inset 0 3px 5px rgba(0,0,0,.9),0 0 10px rgba(10,108,255,.65)}
+/* El hueco del adaptador y el adaptador, una pieza fisica */
+.np-dock{position:absolute;left:50%;bottom:3px;transform:translateX(-50%);
+  width:118px;height:70px;border-radius:16px;z-index:0;
+  background:rgba(10,25,50,.10);
+  box-shadow:inset 0 2px 8px rgba(10,25,50,.22),
+    inset 0 0 0 1px rgba(20,30,50,.10)}
+.np-dock span{position:absolute;left:11px;bottom:5px;text-align:left;
+  font-size:9px;font-weight:700;letter-spacing:.14em;
+  color:color-mix(in srgb,var(--body-ink,#16283f) 52%,transparent)}
+#npAdapter{position:absolute;left:50%;bottom:4px;z-index:3;
+  width:56px;height:68px;min-height:0;padding:0;background:none;border:0;
+  transform:translateX(-50%);cursor:grab;touch-action:none;
+  filter:drop-shadow(0 7px 10px rgba(0,25,70,.38));
+  transition:transform .46s cubic-bezier(.32,.72,.24,1)}
+#npAdapter.dragging{transition:none;cursor:grabbing;z-index:4}
+#npAdapter.no-anim{transition:none}
+.np-tip{position:absolute;left:50%;top:0;width:27px;height:15px;
+  margin-left:-13.5px;transform-style:preserve-3d;
+  transition:transform .34s cubic-bezier(.32,.72,.24,1)}
+#npAdapter[data-tip="usbc"] .np-tip{transform:rotateY(180deg)}
+.np-tip i{position:absolute;inset:0;display:block;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.np-tip .tip-lightning{border-radius:3px 3px 1px 1px;
+  background:linear-gradient(180deg,#f4f6f8,#c9d2dc);
+  box-shadow:inset 0 0 0 1px rgba(20,30,50,.25)}
+.np-tip .tip-lightning::after{content:"";position:absolute;left:3px;right:3px;
+  top:3px;height:6px;border-radius:1px;
+  background:repeating-linear-gradient(90deg,#e8c766 0 3px,#8a6d1f 3px 5px)}
+.np-tip .tip-usbc{transform:rotateY(180deg);border-radius:8px 8px 3px 3px;
+  background:linear-gradient(180deg,#39434f,#11161f);
+  box-shadow:inset 0 0 0 1.5px rgba(200,220,245,.75)}
+.np-tip .tip-usbc::after{content:"";position:absolute;left:6px;right:6px;
+  top:50%;height:3.5px;transform:translateY(-50%);border-radius:2px;
+  background:#8fb6e8}
+.np-body{position:absolute;left:50%;top:14px;width:48px;height:31px;
+  transform:translateX(-50%);border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(165deg,#ffffff,#d7e2ee 55%,#aebfd2);
+  box-shadow:inset 0 1px 0 #fff,inset 0 -3px 6px rgba(30,55,95,.28),
+    inset 0 0 0 1px rgba(20,40,80,.16)}
+.np-body i{width:17px;height:17px;display:flex}
+.np-body i img.ic{width:100%;height:100%}
+.np-cable{position:absolute;left:50%;top:44px;width:7px;height:24px;
+  transform:translateX(-50%);border-radius:0 0 5px 5px;
+  background:linear-gradient(90deg,#2b3542,#5b6a7c 45%,#232c38)}
+#npAdapter.connected .np-body{
+  background:linear-gradient(165deg,#7db8ff,#0a5cff 60%,#063f9e)}
+#npAdapter.connected .np-body i img.ic{filter:brightness(0) invert(1)}
+@media(prefers-reduced-motion:reduce){
+  body.next1 #sideTrayClip,body.next1 #sideTray,#npAdapter,.np-tip{
+    transition-duration:.01s}
+  .pf-act.on{animation:none}
+}
+body.next1{padding-bottom:calc(122px +
+  max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media(min-width:620px){
+  body.next1{padding-bottom:calc(96px +
+    max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
+body.next1.phone-fullscreen{padding-bottom:0}
+/* Con cinco modelos, las etiquetas cortas entran antes */
+@media(max-width:1320px){
+  .gen-full{display:none}
+  .gen-short{display:inline}
+}
+@media(prefers-reduced-motion:reduce){
+  body.next1 #hwTrayBtn{
+    transition-duration:.01s}
+}
+
 </style>
 
 </head>
 <body class="unboxing">
 <!-- AVISO ANTES DE ENTRAR: instalar como app (Web App / PWA) -->
-<div id="pwaGate" role="dialog" aria-modal="true" aria-labelledby="pwaTitle">
+<div id="pwaGate" data-no-i18n role="dialog" aria-modal="true" aria-labelledby="pwaTitle">
+  <div class="pwa-panes-bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="pwa-card">
-    <button class="pwa-close" id="pwaClose" type="button" aria-label="Cerrar aviso">&#10005;</button>
-    <div class="pwa-head">
-      <img class="pwa-appicon" src="data:image/png;base64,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" alt="" width="58" height="58">
-      <div><b>Windows Phone</b><small>Windows 12 Mobile</small></div>
+    <div class="pwa-titlebar">
+      <span class="win-panes" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span>Windows Phone</span>
+      <span class="pwa-winbtns">
+        <i aria-hidden="true">&#8212;</i><i aria-hidden="true">&#9634;</i>
+        <button class="pwa-close" id="pwaClose" type="button" aria-label="Cerrar aviso">&#10005;</button>
+      </span>
     </div>
-    <h1 id="pwaTitle">&#161;Hola!</h1>
-    <p class="pwa-lead">Para una mejor experiencia, usa Windows Phone <b>como app</b>:
-      pantalla completa, sin las barras del navegador y con su propio icono en tu
-      pantalla de inicio.</p>
-    <p class="pwa-detect"><i aria-hidden="true"></i><span id="pwaDetect">Detectando tu navegador&#8230;</span></p>
-    <ol class="pwa-steps" id="pwaSteps"></ol>
-    <div class="pwa-actions">
-      <button class="pwa-btn primary" id="pwaInstall" type="button" hidden></button>
-      <button class="pwa-btn ghost" id="pwaFile" type="button" hidden>Descargar el archivo HTML</button>
-      <button class="pwa-btn ghost" id="pwaWeb" type="button">Prefiero usar la versi&#243;n web</button>
+    <div class="pwa-body">
+      <div class="pwa-head">
+        <img class="pwa-appicon" src="data:image/png;base64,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" alt="" width="54" height="54">
+        <div><b>Windows Phone</b><small>Windows 12 Mobile</small></div>
+      </div>
+      <h1 id="pwaTitle">Hola, vamos a empezar</h1>
+      <p class="pwa-lead">Instala Windows Phone <b>como app</b> y úsalo
+        <b>a pantalla completa</b>: sin las barras del navegador, con su
+        propio icono en tu pantalla de inicio, como una app de verdad.</p>
+      <p class="pwa-detect"><i aria-hidden="true"></i><span id="pwaDetect">Detectando tu navegador&#8230;</span></p>
+      <ol class="pwa-steps" id="pwaSteps"></ol>
+      <div class="pwa-actions">
+        <button class="pwa-btn primary" id="pwaInstall" type="button" hidden></button>
+        <button class="pwa-btn ghost" id="pwaFile" type="button" hidden>Descargar el archivo HTML</button>
+        <button class="pwa-btn ghost" id="pwaWeb" type="button">Continuar en el navegador</button>
+      </div>
+      <p class="pwa-note" id="pwaNote">Si ya la tienes instalada, &#225;brela desde el icono de tu pantalla de inicio.</p>
     </div>
-    <p class="pwa-note" id="pwaNote">Si ya la tienes instalada, &#225;brela desde el icono de tu pantalla de inicio.</p>
+    <div class="pwa-taskbar" aria-hidden="true">
+      <span class="win-panes"><i></i><i></i><i></i><i></i></span>
+      <span class="pwa-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>Buscar</span>
+      <span class="pwa-tray">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 10a13 13 0 0 1 18 0M6.5 13.5a8.5 8.5 0 0 1 11 0M10 17a4 4 0 0 1 4 0"/><circle cx="12" cy="19.5" r="1.1" fill="currentColor"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3.5L12 18V6l-4.5 4H4z"/><path d="M15.5 9.5a4 4 0 0 1 0 5"/></svg>
+        <span class="pwa-clock"><b id="pwaClock">--:--</b><small id="pwaDate"></small></span>
+      </span>
+    </div>
   </div>
 </div>
 <script>
@@ -6383,10 +6707,32 @@ try{
   <div id="sideTrayClip" aria-hidden="true">
     <div id="sideTray" role="group" aria-label="Panel lateral" inert>
       <div class="tray-usb" aria-hidden="true"><span class="usb-slot"></span><span>USB-C</span></div>
+      <div class="np-head">
+        <span class="np-logo" data-icon="winlogo" aria-hidden="true"></span>
+        <b>Panel</b>
+        <small id="npState">Toca un puerto o arrastra el adaptador</small>
+        <button id="npClose" type="button" aria-label="Cerrar el panel" data-icon="close"></button>
+      </div>
       <div class="tray-grid">
         <button class="tray-tile" id="trayFlash" aria-pressed="false"><span data-icon="flash"></span><span data-i18n="trayFlash">Linterna</span></button>
         <button class="tray-tile" id="trayRear" aria-pressed="false"><span data-icon="monitor"></span><span data-i18n="rearScreen">Pantalla trasera</span></button>
         <button class="tray-tile" id="trayCam"><span data-icon="camera"></span><span data-i18n="trayCam">Cámara</span></button>
+        <button class="tray-tile np-only" data-np-qs="wifi" aria-pressed="true"><span data-icon="wifi"></span><span>Wi-Fi</span></button>
+        <button class="tray-tile np-only" data-np-qs="bt" aria-pressed="false"><span data-icon="bluetooth"></span><span>Bluetooth</span></button>
+        <button class="tray-tile np-only" data-np-qs="plane" aria-pressed="false"><span data-icon="plane"></span><span>Avión</span></button>
+        <button class="tray-tile np-only" data-np-qs="moon" aria-pressed="false"><span data-icon="moon"></span><span>Enfoque</span></button>
+        <button class="tray-tile np-only" data-np-qs="silent" aria-pressed="false"><span data-icon="volume"></span><span>Silencio</span></button>
+        <button class="tray-tile np-only" data-np-qs="record" aria-pressed="false"><span data-icon="movie"></span><span>Grabar</span></button>
+      </div>
+      <div class="np-ports" id="npPorts">
+        <div class="np-edge">
+          <span class="np-holes" aria-hidden="true"></span>
+          <button class="np-port" type="button" data-port="lightning" aria-pressed="false" aria-label="Puerto Lightning: conectar el adaptador"><span class="np-slot lightning" aria-hidden="true"></span><small>Lightning</small></button>
+          <button class="np-port" type="button" data-port="usbc" aria-pressed="false" aria-label="Puerto USB-C: conectar el adaptador"><span class="np-slot usbc" aria-hidden="true"></span><small>USB-C</small></button>
+          <span class="np-holes" aria-hidden="true"></span>
+        </div>
+        <div class="np-dock" aria-hidden="true"><span>ADAPTADOR</span></div>
+        <button id="npAdapter" type="button" data-tip="lightning" aria-label="Adaptador: arrástralo a un puerto o toca un puerto para conectarlo"><span class="np-tip" aria-hidden="true"><i class="tip-lightning"></i><i class="tip-usbc"></i></span><span class="np-body" aria-hidden="true"><i data-icon="winlogo"></i></span><span class="np-cable" aria-hidden="true"></span></button>
       </div>
     </div>
   </div>
@@ -6409,7 +6755,7 @@ try{
   <div class="wallpaper" id="wallpaper" aria-hidden="true"><img class="wallimg" data-asset="wallpaper.webp" alt="" draggable="false" decoding="async" fetchpriority="high"><img class="wallimg wallimg-dark" data-asset="wallpaper-dark.webp" alt="" draggable="false" decoding="async"><div class="walltint"></div></div>
   <div id="flashlightGlow"></div>
   <div id="bookCrease" aria-hidden="true"></div>
-  <div id="floatingVertical" role="button" tabindex="0" aria-label="Floating vertical: Captura de pantalla" title="Floating vertical"><span class="fv-lens" aria-hidden="true"></span><span class="fv-status" id="fvWifi" data-icon="wifi" aria-hidden="true"></span><span class="fv-status" id="fvBattery" data-icon="battery" aria-hidden="true"></span><span class="fv-dots" aria-hidden="true"><i></i><i></i></span><span class="fv-win" data-icon="winlogo" aria-hidden="true"></span><span class="fv-vol" aria-hidden="true"><span class="fv-vol-ic" data-icon="volume"></span><span class="fv-vol-track"><i class="fv-vol-fill" id="fvVolFill"></i></span><b id="fvVolText">70%</b></span><span class="fv-music-mini"><button class="fv-mini-cover" id="fvMiniCover" type="button" aria-label="Abrir el reproductor"></button><span class="fv-mini-eq" aria-hidden="true"><i></i><i></i><i></i></span><button class="fv-mini-play" id="fvMiniPlay" type="button" aria-label="Reproducir o pausar"></button></span><span class="fv-music-card" id="fvMusicCard"><button class="fv-card-close" id="fvCardClose" type="button" aria-label="Cerrar el reproductor" data-icon="close"></button><span class="fv-card-top"><span class="fv-card-cover" id="fvCardCover"></span><span class="fv-card-text"><span class="fv-card-title" id="fvCardTitle"></span><span class="fv-card-artist" id="fvCardArtist" style="display:block"></span></span><span class="fv-card-eq" aria-hidden="true"><i></i><i></i><i></i></span></span><span class="fv-progress" id="fvProgress"><i id="fvProgressFill"></i></span><span class="fv-times"><span id="fvTimeCur">0:00</span><span id="fvTimeDur">0:00</span></span><span class="fv-controls"><button class="fv-ctl-side" id="fvPrev" type="button" aria-label="Canción anterior" data-icon="prev"></button><button class="fv-ctl-play" id="fvPlay" type="button" aria-label="Reproducir o pausar"></button><button class="fv-ctl-side" id="fvNext" type="button" aria-label="Canción siguiente" data-icon="next"></button></span></span></div>
+  <div id="floatingVertical" role="button" tabindex="0" aria-label="Floating vertical: Captura de pantalla" title="Floating vertical"><span class="pf-skin" aria-hidden="true"></span><span class="fv-lens" aria-hidden="true"></span><span class="pf-acts" aria-hidden="true"><span class="pf-act" data-pf="flash" data-icon="flash" data-label="Linterna" title="Linterna"></span><span class="pf-act" data-pf="music" data-icon="media" data-label="Música" title="Música"></span><span class="pf-act" data-pf="record" data-icon="movie" data-label="Grabando" title="Grabando"></span><span class="pf-act" data-pf="silent" data-icon="volume" data-label="Silencio" title="Silencio"></span><span class="pf-act" data-pf="bt" data-icon="bluetooth" data-label="Bluetooth" title="Bluetooth"></span><span class="pf-act" data-pf="plane" data-icon="plane" data-label="Avión" title="Modo avión"></span><span class="pf-act" data-pf="moon" data-icon="moon" data-label="Enfoque" title="Enfoque"></span><span class="pf-act" data-pf="usb" data-icon="download" data-label="Adaptador" title="Adaptador conectado"></span></span><span class="pf-sticker" id="pfSticker" aria-hidden="true"></span><span class="fv-status" id="fvWifi" data-icon="wifi" aria-hidden="true"></span><span class="fv-status" id="fvBattery" data-icon="battery" aria-hidden="true"></span><span class="fv-dots" aria-hidden="true"><i></i><i></i></span><span class="fv-win" data-icon="winlogo" aria-hidden="true"></span><span class="fv-vol" aria-hidden="true"><span class="fv-vol-ic" data-icon="volume"></span><span class="fv-vol-track"><i class="fv-vol-fill" id="fvVolFill"></i></span><b id="fvVolText">70%</b></span><span class="fv-music-mini"><button class="fv-mini-cover" id="fvMiniCover" type="button" aria-label="Abrir el reproductor"></button><span class="fv-mini-eq" aria-hidden="true"><i></i><i></i><i></i></span><button class="fv-mini-play" id="fvMiniPlay" type="button" aria-label="Reproducir o pausar"></button></span><span class="fv-music-card" id="fvMusicCard"><button class="fv-card-close" id="fvCardClose" type="button" aria-label="Cerrar el reproductor" data-icon="close"></button><span class="fv-card-top"><span class="fv-card-cover" id="fvCardCover"></span><span class="fv-card-text"><span class="fv-card-title" id="fvCardTitle"></span><span class="fv-card-artist" id="fvCardArtist" style="display:block"></span></span><span class="fv-card-eq" aria-hidden="true"><i></i><i></i><i></i></span></span><span class="fv-progress" id="fvProgress"><i id="fvProgressFill"></i></span><span class="fv-times"><span id="fvTimeCur">0:00</span><span id="fvTimeDur">0:00</span></span><span class="fv-controls"><button class="fv-ctl-side" id="fvPrev" type="button" aria-label="Canción anterior" data-icon="prev"></button><button class="fv-ctl-play" id="fvPlay" type="button" aria-label="Reproducir o pausar"></button><button class="fv-ctl-side" id="fvNext" type="button" aria-label="Canción siguiente" data-icon="next"></button></span></span></div>
 
 
   <!-- BOOT -->
@@ -7236,6 +7582,7 @@ try{
     <button data-gen-btn="13"><span class="gen-full">Windows Phone 2 Gen</span><span class="gen-short">2 Gen</span></button>
     <button data-gen-btn="book"><span class="gen-full">Windows Book 1 Gen</span><span class="gen-short">Book</span></button>
     <button data-gen-btn="gen3"><span class="gen-full">Windows Phone 3 Gen</span><span class="gen-short">3 Gen</span></button>
+    <button data-gen-btn="next1"><span class="gen-full">Windows Phone Next Gen 1</span><span class="gen-short">Next 1</span></button>
   </div>
   <button class="hw-dock-btn" id="foldBtn" aria-label="Abrir el Book" aria-pressed="false" hidden>
     <span class="dic" data-icon="expand"></span><span class="ctext" id="foldLabel">Abrir el Book</span>
@@ -7265,6 +7612,7 @@ try{
         <button class="hw-chip" data-gen-btn="13">Windows Phone 2 Gen</button>
         <button class="hw-chip" data-gen-btn="book">Windows Book 1 Gen</button>
         <button class="hw-chip" data-gen-btn="gen3">Windows Phone 3 Gen</button>
+        <button class="hw-chip" data-gen-btn="next1">Windows Phone Next Gen 1</button>
       </div>
       <p class="hw-note" id="genNote"></p>
     </div>
@@ -7280,6 +7628,15 @@ try{
         <div class="hw-swatches" id="caseSwatches" style="margin-top:14px"></div>
         <p class="hw-swatch-name" id="caseColorName"></p>
       </div>
+    </div>
+    <div class="hw-sec" id="pfSec" hidden>
+      <h3>Panel flotante</h3>
+      <p class="hw-note" style="margin:0 0 12px">Decóralo como quieras: color, textura, sticker y tamaño. Avisa lo que el teléfono está haciendo con un solo icono, el de eso que está pasando.</p>
+      <div class="hw-swatches" id="pfSwatches"></div>
+      <p class="hw-swatch-name" id="pfColorName"></p>
+      <div class="hw-chips" id="pfTexChips" style="margin-top:14px"></div>
+      <div class="hw-chips" id="pfStickerChips" style="margin-top:10px"></div>
+      <div class="hw-chips" id="pfSizeChips" style="margin-top:10px"></div>
     </div>
     <div class="hw-sec" id="rearSec">
       <h3 data-i18n="rearScreen">Pantalla trasera</h3>
@@ -12807,7 +13164,8 @@ function functionActionName(id){
 }
 function isGen13(){return document.body.dataset.gen==='13';}
 function isGen3(){return document.body.classList.contains('gen3');}
-function floatingName(){return isGen3()?'Floating horizontal':'Floating vertical';}
+function isNext1(){return document.body.classList.contains('next1');}
+function floatingName(){return isNext1()?'Panel flotante':isGen3()?'Floating horizontal':'Floating vertical';}
 function effectiveFunctionAction(){
   return (isGen13()&&!REDUCED_FUNCTION_IDS.includes(functionAction))
     ?'flashlight':functionAction;
@@ -12826,7 +13184,7 @@ function floatingVerticalGroupHTML(){
     +'<small>Floating vertical es del Windows Phone 2 Gen, del Windows Book 1 Gen y en horizontal del Windows Phone 3 Gen</small></span></div></div>';
   return '<div class="setgroup"><h3>'+fn+'</h3>'
     +'<div class="card setrow"><span class="ric">'+P.cameraSolid+'</span><span class="rt">'
-    +'<b>'+fn+'</b><small>Al tocarla · '
+    +'<b>'+fn+'</b><small>'+(isNext1()?'Muestra todo lo que hace el teléfono en iconos · Decóralo en Color y case · Al tocarla · ':'Al tocarla · ')
     +'<b id="fvCurrentName">'+functionActionName(floatingAction)+'</b></small></span></div>'
     +actionRowsHTML(FLOATING_ACTIONS,floatingAction,'data-fv-action',fn)
     +'</div>';
@@ -12873,7 +13231,7 @@ function usbGroupHTML(){
   return '<div class="setgroup"><h3>USB</h3>'
     +'<div class="card setrow"><span class="ric">'+P.monitor+'</span><span class="rt">'
     +'<b>USB</b><small id="usbStatusText">'
-    +(usbState.connected?'Conectado · '+usbModeName(usbState.mode):'No conectado · Cable USB-C')
+    +(usbState.connected?'Conectado · '+usbModeName(usbState.mode):(isNext1()?'No conectado · Lightning y USB-C':'No conectado · Cable USB-C'))
     +'</small></span></div>'
     +USB_MODES.map(m=>'<button class="optrow'+(m.id===usbState.mode?' sel':'')
       +'" data-usb-mode="'+m.id+'" aria-label="Modo USB: '+m.name+'">'
@@ -12886,7 +13244,7 @@ function usbGroupHTML(){
 }
 function updateUsbSettingsUI(){
   const t=$('#usbStatusText');
-  if(t)t.textContent=usbState.connected?'Conectado · '+usbModeName(usbState.mode):'No conectado · Cable USB-C';
+  if(t)t.textContent=usbState.connected?'Conectado · '+usbModeName(usbState.mode):(isNext1()?'No conectado · Lightning y USB-C':'No conectado · Cable USB-C');
   const c=$('#usbConnectBtn'),e=$('#usbEjectBtn');
   if(c){c.textContent=usbState.connected?'Reconectar cable':'Conectar cable USB';c.disabled=false;}
   if(e){e.disabled=!usbState.connected;e.style.opacity=usbState.connected?'':'.45';}
@@ -14401,6 +14759,14 @@ const I18N_PAIRS=[
 ['Al tocarla ·','When tapped ·'],['Al tocarla','When tapped'],
 ['Floating vertical es del Windows Phone 2 Gen y del Windows Book 1 Gen','Floating vertical belongs to Generation 13'],
 ['Floating horizontal','Floating horizontal'],['Panel inferior','Bottom panel'],
+['Panel flotante','Floating panel'],['Panel flotante: Captura de pantalla','Floating panel: Screenshot'],
+['Panel flotante: Grabar pantalla','Floating panel: Screen recording'],
+['Panel flotante: Cámara','Floating panel: Camera'],
+['Panel flotante: Modo oscuro','Floating panel: Dark mode'],
+['Panel flotante: Abrir Edge','Floating panel: Open Edge'],
+['Panel flotante: Inicio','Floating panel: Start'],
+['Muestra todo lo que hace el teléfono en iconos · Decóralo en Color y case · Al tocarla ·','Shows everything the phone does as icons · Decorate it in Color & case · When tapped ·'],
+['No conectado · Lightning y USB-C','Not connected · Lightning and USB-C'],
 ['Control de cámara','Camera Control'],['Control de cámara · Cámara','Camera Control · Camera'],
 ['Floating horizontal: Captura de pantalla','Floating horizontal: Screenshot'],
 ['Floating horizontal: Cámara','Floating horizontal: Camera'],
@@ -14839,7 +15205,7 @@ try{(function win11Vertical(){
    cuero, magnetico), linterna trasera y mas. Se guarda con el
    resto del estado del telefono. */
 const HW_T_ES={
-  flip:'Voltear',original:'Windows Phone',gen13:'Windows Phone 2 Gen',book:'Windows Book 1 Gen',gen3:'Windows Phone 3 Gen',customize:'Color y case',
+  flip:'Voltear',original:'Windows Phone',gen13:'Windows Phone 2 Gen',book:'Windows Book 1 Gen',gen3:'Windows Phone 3 Gen',next1:'Windows Phone Next Gen 1',customize:'Color y case',
   inside:'Por dentro',insideTitle:'Verlo por dentro',insideSub:'Todos los componentes del teléfono',
   insideHint:'Toca un componente para ver qué es y para qué sirve. Están ordenados de la pantalla a la carcasa trasera.',
   foldTitle:'Doblar el Book',foldSub:'Se abre por la mitad, como un libro',
@@ -14858,6 +15224,7 @@ const HW_T_ES={
   gen13Note:'Esquinas suaves, meseta con dos cámaras, flash con el logo de Windows y pantalla trasera que se prende.',
   bookNote:'El mismo Windows Phone 2 Gen, pero se dobla por la mitad como un libro: ábrelo y la pantalla se hace el doble de ancha.',
   gen3Note:'Como un iPhone 16, pero Windows: sin corte recto, barra del flash con el logo, pantalla larga aparte atrás, Floating horizontal arriba y el panel abajo en el puerto USB-C.',
+  next1Note:'El 2 Gen con mejoras: la cámara flotante ahora es el Panel flotante, más agrandado y decorable, y avisa lo que el teléfono está haciendo con un solo icono. El panel es completo, de abajo hacia arriba, con 9 funciones y abajo los puertos Lightning y USB-C, con un adaptador que se conecta en cualquiera de los dos.',
   origNote:'El de siempre: módulo de cámaras clásico con flash de logo de Windows, sin pantalla trasera.',
   rearOnMsg:'Pantalla trasera encendida',rearOffMsg:'Pantalla trasera apagada',
   tray:'Panel',trayLabel:'Panel lateral',trayBottomLabel:'Panel inferior',trayFlash:'Linterna',trayCam:'Cámara',dragHint:'Arrastra el teléfono para girarlo',fullscreen:'Pantalla completa',exitFullscreen:'Salir de pantalla completa',
@@ -14866,7 +15233,7 @@ const HW_T_ES={
   cases:{none:'Sin case',clear:'Transparente',silicone:'Silicona',leather:'Cuero',magnetic:'Magnético'}
 };
 const HW_T_EN={
-  flip:'Flip',original:'Windows Phone',gen13:'Windows Phone 2 Gen',book:'Windows Book 1 Gen',gen3:'Windows Phone 3 Gen',customize:'Color & case',
+  flip:'Flip',original:'Windows Phone',gen13:'Windows Phone 2 Gen',book:'Windows Book 1 Gen',gen3:'Windows Phone 3 Gen',next1:'Windows Phone Next Gen 1',customize:'Color & case',
   inside:'Inside',insideTitle:'See it inside',insideSub:'Every component of the phone',
   insideHint:'Tap a component to see what it is and what it does. They are ordered from the screen to the back cover.',
   foldTitle:'Fold the Book',foldSub:'It opens in half, like a book',
@@ -14885,6 +15252,7 @@ const HW_T_EN={
   gen13Note:'Soft corners, a plateau with two cameras, a Windows-logo flash and a rear screen that turns on.',
   bookNote:'The same Windows Phone 2 Gen, but it folds in half like a book: open it and the screen becomes twice as wide.',
   gen3Note:'Like an iPhone 16, but Windows: no straight cut, a Windows-logo flash bar, a long separate rear screen, a horizontal Floating bar on top and the panel below at the USB-C port.',
+  next1Note:'The 2 Gen with improvements: the floating camera is now the Floating panel, bigger and decoratable, and it shows what the phone is doing with a single icon. The panel is a full bottom-up panel with 9 functions and, at the bottom, Lightning and USB-C ports with an adapter that plugs into either one.',
   origNote:'The classic one: regular camera module with a Windows-logo flash, no rear screen.',
   rearOnMsg:'Rear screen on',rearOffMsg:'Rear screen off',
   tray:'Panel',trayLabel:'Side panel',trayBottomLabel:'Bottom panel',trayFlash:'Flashlight',trayCam:'Camera',dragHint:'Drag the phone to turn it',fullscreen:'Full screen',exitFullscreen:'Exit full screen',
@@ -14928,14 +15296,17 @@ const HW_CASE_COLORS={
   {id:'azulmarino',es:'Azul marino',en:'Navy',c1:'#33507e',c2:'#16283f',edge:'#16283f',ink:'rgba(220,235,255,.82)'},
   {id:'verdeoscuro',es:'Verde oscuro',en:'Dark green',c1:'#2f6b4f',c2:'#14382a',edge:'#14382a',ink:'rgba(220,255,235,.82)'}]
 };
-const HW_DEFAULT={gen:'gen3',gen3Seen:true,color:'blanco',caseStyle:'none',caseColor:'azul',bookOpen:false,
+const HW_DEFAULT={gen:'next1',gen3Seen:true,next1Seen:true,color:'blanco',caseStyle:'none',caseColor:'azul',bookOpen:false,
+  pfColor:'negro',pfTex:'liso',pfSticker:'ninguno',pfSize:'normal',
   rearOn:true,rearMode:'clock',rearBright:100,alwaysOn:false,flash:false,vibrate:true};
 const hw=Object.assign({},HW_DEFAULT,
   (savedState&&savedState.hw&&typeof savedState.hw==='object')?savedState.hw:{});
 if(!HW_COLORS.some(c=>c.id===hw.color))hw.color='blanco';
-if(!['original','13','book','gen3'].includes(hw.gen))hw.gen='gen3';
+if(!['original','13','book','gen3','next1'].includes(hw.gen))hw.gen='next1';
 /* El telefono nuevo se presenta solo la primera vez */
 if(!hw.gen3Seen){hw.gen='gen3';hw.gen3Seen=true;hw.bookOpen=false;}
+/* El Next Gen 1 se presenta solo la primera vez (la Gen 3 se queda) */
+if(!hw.next1Seen){hw.gen='next1';hw.next1Seen=true;hw.bookOpen=false;}
 hw.bookOpen=!!hw.bookOpen&&hw.gen==='book';
 if(!['none','clear','silicone','leather','magnetic'].includes(hw.caseStyle))hw.caseStyle='none';
 if(!['clock','notif','camera','music'].includes(hw.rearMode))hw.rearMode='clock';
@@ -14980,10 +15351,122 @@ function hwRearWake(){
   if(hw.rearOn&&!hw.alwaysOn)
     hwDimTimer=setTimeout(()=>rs.classList.add('dim'),26000);
 }
+
+/* Panel flotante decorable del Next Gen 1: color, textura,
+   sticker y tamano. Se guarda con el resto del estado. */
+const PF_COLORS=[
+ {id:'negro',es:'Negro',en:'Black',bg:'linear-gradient(165deg,#23272f,#000 62%)'},
+ {id:'azul',es:'Azul',en:'Blue',bg:'linear-gradient(165deg,#3d8bff,#063f9e 68%)'},
+ {id:'morado',es:'Morado',en:'Purple',bg:'linear-gradient(165deg,#a678ff,#4c1d95 68%)'},
+ {id:'rosa',es:'Rosa',en:'Pink',bg:'linear-gradient(165deg,#ff9ec4,#c2185b 68%)'},
+ {id:'verde',es:'Verde',en:'Green',bg:'linear-gradient(165deg,#3ddc97,#046c4e 68%)'},
+ {id:'rojo',es:'Rojo',en:'Red',bg:'linear-gradient(165deg,#ff7a66,#a3160d 68%)'},
+ {id:'amarillo',es:'Amarillo',en:'Yellow',bg:'linear-gradient(165deg,#ffe066,#d99400 68%)'},
+ {id:'blanco',es:'Blanco',en:'White',bg:'linear-gradient(165deg,#ffffff,#cfd8e4 68%)'}
+];
+const PF_TEXTURES=[
+ {id:'liso',es:'Liso',en:'Smooth'},{id:'brillo',es:'Brillo',en:'Gloss'},
+ {id:'mate',es:'Mate',en:'Matte'},{id:'carbono',es:'Carbono',en:'Carbon'},
+ {id:'puntos',es:'Puntos',en:'Dots'},{id:'rayas',es:'Rayas',en:'Stripes'}
+];
+const PF_SIZES=[
+ {id:'chico',es:'Chico',en:'Small',scale:.82},
+ {id:'normal',es:'Normal',en:'Normal',scale:1},
+ {id:'grande',es:'Grande',en:'Large',scale:1.18},
+ {id:'extra',es:'Extra grande',en:'Extra large',scale:1.36}
+];
+const PF_STICKERS=[
+ {id:'ninguno',es:'Sin sticker',en:'No sticker',svg:''},
+ {id:'estrella',es:'Estrella',en:'Star',
+  svg:'<svg viewBox="0 0 100 100"><path d="M50 6 L62 38 L96 39 L69 60 L79 93 L50 73 L21 93 L31 60 L4 39 L38 38 Z" fill="#ffd23e" stroke="#fff" stroke-width="7" stroke-linejoin="round"/></svg>'},
+ {id:'corazon',es:'Corazón',en:'Heart',
+  svg:'<svg viewBox="0 0 100 100"><path d="M50 88 C20 64 8 46 8 30 C8 16 19 7 31 7 C41 7 48 13 50 20 C52 13 59 7 69 7 C81 7 92 16 92 30 C92 46 80 64 50 88 Z" fill="#ff4d6d" stroke="#fff" stroke-width="7" stroke-linejoin="round"/></svg>'},
+ {id:'rayo',es:'Rayo',en:'Bolt',
+  svg:'<svg viewBox="0 0 100 100"><path d="M56 4 L18 56 L42 56 L36 96 L82 40 L56 40 Z" fill="#ffe600" stroke="#fff" stroke-width="7" stroke-linejoin="round"/></svg>'},
+ {id:'nota',es:'Nota musical',en:'Music note',
+  svg:'<svg viewBox="0 0 100 100"><path d="M38 78 L38 22 L78 14 L78 68" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"/><circle cx="28" cy="80" r="13" fill="#4cc2ff" stroke="#fff" stroke-width="6"/><circle cx="68" cy="70" r="13" fill="#4cc2ff" stroke="#fff" stroke-width="6"/></svg>'},
+ {id:'sonrisa',es:'Sonrisa',en:'Smile',
+  svg:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#ffd93e" stroke="#fff" stroke-width="7"/><circle cx="36" cy="42" r="5.5" fill="#333"/><circle cx="64" cy="42" r="5.5" fill="#333"/><path d="M32 62 Q50 78 68 62" fill="none" stroke="#333" stroke-width="6" stroke-linecap="round"/></svg>'},
+ {id:'windows',es:'Windows',en:'Windows',
+  svg:'<svg viewBox="0 0 100 100"><g fill="#35b6ff" stroke="#fff" stroke-width="6"><rect x="10" y="14" width="36" height="32" rx="4"/><rect x="54" y="14" width="36" height="32" rx="4"/><rect x="10" y="54" width="36" height="32" rx="4"/><rect x="54" y="54" width="36" height="32" rx="4"/></g></svg>'}
+];
+function pfApply(){
+  if(!PF_COLORS.some(c=>c.id===hw.pfColor))hw.pfColor='negro';
+  if(!PF_TEXTURES.some(t=>t.id===hw.pfTex))hw.pfTex='liso';
+  if(!PF_STICKERS.some(t=>t.id===hw.pfSticker))hw.pfSticker='ninguno';
+  if(!PF_SIZES.some(t=>t.id===hw.pfSize))hw.pfSize='normal';
+  const col=PF_COLORS.find(c=>c.id===hw.pfColor);
+  const size=PF_SIZES.find(t=>t.id===hw.pfSize);
+  const sticker=PF_STICKERS.find(t=>t.id===hw.pfSticker);
+  document.body.dataset.pfTex=hw.pfTex;
+  document.body.dataset.pfSticker=hw.pfSticker;
+  document.body.style.setProperty('--pf-bg',col.bg);
+  document.body.style.setProperty('--pf-scale',String(size.scale));
+  const st=$('#pfSticker');if(st)st.innerHTML=sticker.svg;
+  const sec=$('#pfSec');if(sec)sec.hidden=hw.gen!=='next1';
+  $$('#pfSwatches .hw-swatch').forEach(b=>
+    b.classList.toggle('sel',b.dataset.pfColor===hw.pfColor));
+  const nm=$('#pfColorName');
+  if(nm)nm.textContent=DETECTED.uiLang==='es'?col.es:col.en;
+  $$('#pfTexChips .hw-chip').forEach(b=>
+    b.classList.toggle('sel',b.dataset.pfTex===hw.pfTex));
+  $$('#pfStickerChips .hw-chip').forEach(b=>
+    b.classList.toggle('sel',b.dataset.pfSticker===hw.pfSticker));
+  $$('#pfSizeChips .hw-chip').forEach(b=>
+    b.classList.toggle('sel',b.dataset.pfSize===hw.pfSize));
+  pfSyncActivity();
+}
+/* El Panel flotante avisa lo que el telefono esta haciendo con
+   UN solo icono: el de eso que esta pasando ahora (el ultimo
+   que empezo). Los demas no aparecen; si no esta haciendo
+   nada, no aparece ninguno. Nada de tablero de carro. */
+let pfPrevOn={},pfCurrent=null;
+const PF_LABELS={
+  es:{flash:'Linterna',music:'Música',record:'Grabando',silent:'Silencio',
+      bt:'Bluetooth',plane:'Avión',moon:'Enfoque',usb:'Adaptador'},
+  en:{flash:'Flashlight',music:'Music',record:'Recording',silent:'Silent',
+      bt:'Bluetooth',plane:'Airplane',moon:'Focus',usb:'Adapter'}
+};
+function pfSyncActivity(){
+  if(hw.gen!=='next1')return;
+  const on={
+    flash:!!hw.flash,
+    music:typeof playing!=='undefined'&&!!playing&&
+      typeof musicLoaded!=='undefined'&&!!musicLoaded,
+    record:typeof recState!=='undefined'&&!!recState,
+    silent:typeof silentMode!=='undefined'&&!!silentMode,
+    bt:typeof qsState!=='undefined'&&!!qsState.bt,
+    plane:typeof qsState!=='undefined'&&!!qsState.plane,
+    moon:typeof qsState!=='undefined'&&!!qsState.moon,
+    usb:typeof usbState!=='undefined'&&!!usbState.connected
+  };
+  const order=['record','usb','music','flash','silent','plane','bt','moon'];
+  const fresh=order.filter(k=>on[k]&&!pfPrevOn[k]);
+  if(fresh.length)pfCurrent=fresh[0];
+  if(!pfCurrent||!on[pfCurrent])
+    pfCurrent=order.find(k=>on[k])||null;
+  pfPrevOn=on;
+  const labels=PF_LABELS[DETECTED.uiLang==='es'?'es':'en'];
+  $$('.pf-act').forEach(el=>{
+    el.dataset.label=(el.dataset.pf==='usb'&&on.usb)
+      ?(usbState.port==='lightning'?'Lightning':'USB-C')
+      :(labels[el.dataset.pf]||'');
+    el.classList.toggle('on',el.dataset.pf===pfCurrent);
+  });
+  /* Las funciones del panel de abajo siguen el mismo estado */
+  $$('[data-np-qs]').forEach(b=>{
+    const v=typeof qsState!=='undefined'&&!!qsState[b.dataset.npQs];
+    b.classList.toggle('on',v);
+    b.setAttribute('aria-pressed',String(v));
+  });
+  if(window.__npSyncAdapter)window.__npSyncAdapter(false);
+}
 function hwApply(){
   const col=hwColor(),cc=hwCaseColor(),root=document.documentElement.style;
-  document.body.dataset.gen=(hw.gen==='book'||hw.gen==='gen3')?'13':hw.gen;
+  document.body.dataset.gen=(hw.gen==='book'||hw.gen==='gen3'||hw.gen==='next1')?'13':hw.gen;
   document.body.classList.toggle('gen3',hw.gen==='gen3');
+  document.body.classList.toggle('next1',hw.gen==='next1');
+  pfApply();
   document.body.classList.toggle('book',hw.gen==='book');
   document.body.classList.toggle('book-open',hw.gen==='book'&&!!hw.bookOpen);
   document.body.dataset.case=hw.caseStyle;
@@ -15001,7 +15484,7 @@ function hwApply(){
       cc.id==='blanco'||cc.id==='amarillo'?'grayscale(1) brightness(.62)':'brightness(0) invert(1)');
   }
   $$('[data-gen-btn]').forEach(b=>b.classList.toggle('sel',b.dataset.genBtn===hw.gen));
-  const gn=$('#genNote');if(gn)gn.textContent=hw.gen==='book'?HW_T.bookNote:hw.gen==='gen3'?HW_T.gen3Note:hw.gen==='13'?HW_T.gen13Note:HW_T.origNote;
+  const gn=$('#genNote');if(gn)gn.textContent=hw.gen==='book'?HW_T.bookNote:hw.gen==='gen3'?HW_T.gen3Note:hw.gen==='next1'?HW_T.next1Note:hw.gen==='13'?HW_T.gen13Note:HW_T.origNote;
   $$('#colorSwatches .hw-swatch').forEach(b=>
     b.classList.toggle('sel',b.dataset.color===hw.color));
   const cn=$('#colorName');
@@ -15198,7 +15681,7 @@ function hwFlip(toBack){
     if(document.body.classList.contains('unboxing'))return;
     if(e.pointerType==='mouse'&&e.button!==0)return;
     if(e.target.closest('.hwbtn,#sideTray,input,textarea,select,'+
-      '#winKeyboard,#paintCanvasWrap,[data-no-orbit]'))return;
+      '#winKeyboard,#paintCanvasWrap,#npAdapter,[data-no-orbit]'))return;
     /* En el Book, los bordes son el marco invisible para abrirlo y
        cerrarlo con el dedo: ese arrastre no gira el telefono. */
     if(document.body.classList.contains('book-folding'))return;
@@ -15255,7 +15738,7 @@ function hwToggleTray(force){
   const open=typeof force==='boolean'?force:!document.body.classList.contains('tray-open');
   const can=open&&hw.gen!=='original';
   document.body.classList.toggle('tray-open',can);
-  const trayLabel=hw.gen==='gen3'?HW_T.trayBottomLabel:HW_T.trayLabel;
+  const trayLabel=(hw.gen==='gen3'||hw.gen==='next1')?HW_T.trayBottomLabel:HW_T.trayLabel;
   const b=$('#hwTrayBtn');
   if(b){b.setAttribute('aria-expanded',String(can));b.setAttribute('aria-label',trayLabel);}
   const clip=$('#sideTrayClip'),tray=$('#sideTray');
@@ -15263,6 +15746,8 @@ function hwToggleTray(force){
   if(tray)tray.setAttribute('aria-label',trayLabel);
   if(tray){try{tray.inert=!can;}catch(e){}}
   if(can&&hw.vibrate&&navigator.vibrate){try{navigator.vibrate(10);}catch(e){}}
+  if(can&&hw.gen==='next1'&&window.__npSyncAdapter)
+    requestAnimationFrame(()=>window.__npSyncAdapter(true));
 }
 function hwSetRear(on,announce){
   hw.rearOn=!!on;hwApply();hwSave();
@@ -15287,12 +15772,13 @@ function hwMusicToggle(force){
 function genDisplayName(){
   try{
     return hw.gen==='book'?'Windows Book 1 Gen'
+      :hw.gen==='next1'?'Windows Phone Next Gen 1'
       :hw.gen==='gen3'?'Windows Phone 3 Gen'
       :hw.gen==='13'?'Windows Phone 2 Gen':'Windows Phone';
   }catch(e){return 'Windows Phone';}
 }
 function insideComponents(){
-  const book=hw.gen==='book',gen3=hw.gen==='gen3',gen2=hw.gen!=='original';
+  const book=hw.gen==='book',gen3=hw.gen==='gen3',next1=hw.gen==='next1',gen2=hw.gen!=='original';
   const list=[
    {id:'pantalla',name:book?'Pantalla flexible':'Pantalla',spec:book?'OLED flexible de 7,6" que se dobla por la mitad':'OLED de 6,7" · 120 Hz',
     color:'linear-gradient(150deg,#38c6ff,#0a5cff)',
@@ -15329,9 +15815,9 @@ function insideComponents(){
    {id:'antenas',name:'Antenas',spec:'Wi-Fi, Bluetooth y señal móvil',
     color:'linear-gradient(150deg,#38b6ff,#0a3d91)',
     desc:'Tiras de metal escondidas en el marco que captan el Wi-Fi, el Bluetooth y la señal del teléfono. Por eso el marco tiene unas rayitas: son los cortes de las antenas.'},
-   {id:'usb',name:'Puerto USB-C y SIM',spec:'Carga, datos y bandeja SIM',
+   {id:'usb',name:next1?'Puertos Lightning y USB-C':'Puerto USB-C y SIM',spec:next1?'Abajo del panel, del tamaño del puerto normal':'Carga, datos y bandeja SIM',
     color:'linear-gradient(150deg,#64748b,#1e293b)',
-    desc:'Abajo está el puerto USB-C para cargar y pasar archivos por cable. En el lado va la bandeja de la SIM, la tarjetica que le da tu número al teléfono.'},
+    desc:next1?'Abajo del panel están los dos puertos, Lightning y USB-C, del mismo tamaño que el puerto normal. El adaptador vive en su hueco y se conecta en cualquiera de los dos: se mueve hasta el puerto, gira su punta y se mete. En el lado va la bandeja de la SIM.':'Abajo está el puerto USB-C para cargar y pasar archivos por cable. En el lado va la bandeja de la SIM, la tarjetica que le da tu número al teléfono.'},
    {id:'botones',name:'Botones físicos',spec:'Encendido, volumen y Botón de función',
     color:'linear-gradient(150deg,#cbd5e1,#64748b)',
     desc:'Los botones de los lados con sus etiquetas: encendido, volumen y el Botón de función que tú configuras (linterna, cámara, captura y más).'}
@@ -15346,11 +15832,16 @@ function insideComponents(){
     color:'linear-gradient(150deg,#111827,#000000)',
     desc:gen3?'La pantalla larga de atrás, aparte a la derecha de las cámaras. Se prende tocándola y muestra la hora, las notificaciones, la cámara para selfies y la música, todo a lo largo.'
       :'La pantallita negra de atrás, junto a las cámaras. Se prende tocándola y muestra la hora, las notificaciones, la cámara para selfies y la música.'},
-   {id:'floating',name:gen3?'Floating horizontal':'Floating vertical',
-    spec:gen3?'Barra horizontal: cámara, Wi-Fi y batería':'Cámara frontal + Wi-Fi y batería',
+   {id:'floating',name:next1?'Panel flotante':gen3?'Floating horizontal':'Floating vertical',
+    spec:next1?'Más grande, decorable y avisa con un solo icono':gen3?'Barra horizontal: cámara, Wi-Fi y batería':'Cámara frontal + Wi-Fi y batería',
     color:'linear-gradient(150deg,#1f2937,#000000)',
-    desc:gen3?'La barra negra horizontal de arriba a la izquierda: el punto de la esquina es la cámara frontal y en fila van los sensores, el Wi-Fi, la batería y el logo. Muestra lo mismo que la vertical, también el volumen y la música, y al tocarla hace lo que tú configures.'
+    desc:next1?'La cámara flotante del 2 Gen, ahora Panel flotante: más agrandado y decorable con color, textura, stickers y tamaño desde Color y case. Avisa lo que el teléfono está haciendo con un solo icono, el de eso que está pasando: linterna, música, grabación, silencio, Bluetooth, avión, enfoque o el adaptador. Al tocarlo hace lo que tú configures.'
+      :gen3?'La barra negra horizontal de arriba a la izquierda: el punto de la esquina es la cámara frontal y en fila van los sensores, el Wi-Fi, la batería y el logo. Muestra lo mismo que la vertical, también el volumen y la música, y al tocarla hace lo que tú configures.'
       :'La píldora negra vertical de arriba a la izquierda: lleva la cámara frontal y los iconos de Wi-Fi y batería. Al tocarla hace lo que tú configures.'});
+  if(next1)list.push(
+   {id:'panelinferior',name:'Panel de abajo hacia arriba',spec:'Completo · 9 funciones y los puertos abajo',
+    color:'linear-gradient(150deg,#0a5cff,#063f9e)',
+    desc:'Tocas la pastilla azul de abajo y el panel sube completo sobre el teléfono, agrandándose: linterna, pantalla trasera, cámara, Wi-Fi, Bluetooth, avión, enfoque, silencio y grabar. Abajo del todo va el borde con los puertos Lightning y USB-C y el hueco del adaptador.'});
   if(gen3)list.push(
    {id:'panelusb',name:'Panel inferior y USB-C',spec:'El panel sale por abajo, en el puerto USB',
     color:'linear-gradient(150deg,#0a5cff,#063f9e)',
@@ -15383,6 +15874,7 @@ function insideComponents(){
      botones:['Physical buttons','Power, volume and function','The real buttons on the sides of the phone.'],
      trasera:['Rear screen','The little screen on the back','Shows the time, notifications, selfie camera and music.'],
      floating:['Floating bar','Front camera + Wi-Fi and battery','The black bar at the top left; tap it for your chosen action.'],
+     panelinferior:['Bottom-up panel','Full panel · 9 functions and the ports below','Tap the blue pill at the bottom and the full panel rises over the phone: flashlight, rear screen, camera, Wi-Fi, Bluetooth, airplane, focus, silent and record, with the Lightning and USB-C ports and the adapter dock at the very bottom.'],
      panelusb:['Bottom panel and USB-C','The panel slides out below, at the USB port','Tap the blue pill with the port and the panel slides out of the bottom edge, with the flashlight, rear screen and camera.'],
      camcontrol:['Camera Control','Camera button on the right side','One tap opens the camera, even from the lock screen.'],
      anillo:['Magnetic ring','Centred wireless charging','Magnets snap the phone onto the charger and magnetic accessories, always centred.'],
@@ -15465,6 +15957,241 @@ function closeInside(){$('#insidePanel').classList.remove('open');}
     });
     caseBox.appendChild(b);
   });
+
+  /* Decorar el Panel flotante: color, textura, sticker y tamano */
+  const pfSw=$('#pfSwatches');
+  if(pfSw)PF_COLORS.forEach(c=>{
+    const b=document.createElement('button');
+    b.className='hw-swatch';b.dataset.pfColor=c.id;
+    b.style.background=c.bg;
+    b.setAttribute('aria-label',DETECTED.uiLang==='es'?c.es:c.en);
+    b.addEventListener('click',()=>{hw.pfColor=c.id;hwApply();hwSave();});
+    pfSw.appendChild(b);
+  });
+  const pfChipRow=(boxId,list,key)=>{
+    const box=$(boxId);if(!box)return;
+    list.forEach(item=>{
+      const b=document.createElement('button');
+      b.className='hw-chip';b.dataset[key]=item.id;
+      b.textContent=DETECTED.uiLang==='es'?item.es:item.en;
+      b.addEventListener('click',()=>{
+        hw[key]=item.id;hwApply();hwSave();
+        if(typeof pulseFloatingVertical==='function')pulseFloatingVertical();
+      });
+      box.appendChild(b);
+    });
+  };
+  pfChipRow('#pfTexChips',PF_TEXTURES,'pfTex');
+  pfChipRow('#pfStickerChips',PF_STICKERS,'pfSticker');
+  pfChipRow('#pfSizeChips',PF_SIZES,'pfSize');
+  /* El Panel flotante avisa lo que hace el telefono, con un solo icono */
+  setInterval(pfSyncActivity,650);
+  /* ===== El adaptador y los puertos del panel de abajo =====
+     El adaptador es una pieza fisica: vive en su hueco, al tocar
+     un puerto se levanta, se mueve hasta ese puerto, gira su
+     punta (Lightning por un lado, USB-C por el otro) y se mete
+     en el puerto. Tambien se puede arrastrar con el dedo hasta
+     cualquiera de los dos puertos. Nada se cambia por arte de
+     magia: cada paso se ve. */
+  const npPorts=$('#npPorts'),npAdapter=$('#npAdapter');
+  let npBusy=false,npX=null,npY=null,npPlaced=null,npDrag=null;
+  const npReduced=()=>!!(window.matchMedia&&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const npWait=ms=>new Promise(r=>setTimeout(r,npReduced()?10:ms));
+  const npName=port=>port==='lightning'?'Lightning':'USB-C';
+  function npGeom(){
+    if(!npPorts||!npAdapter||!npPorts.offsetWidth)return null;
+    const pr=npPorts.getBoundingClientRect();
+    const scale=npPorts.offsetWidth?pr.width/npPorts.offsetWidth:1;
+    const ports={};
+    $$('#npPorts .np-port').forEach(btn=>{
+      const r=btn.querySelector('.np-slot').getBoundingClientRect();
+      ports[btn.dataset.port]={
+        cx:((r.left+r.width/2)-pr.left)/(scale||1),
+        cy:((r.top+r.height/2)-pr.top)/(scale||1)};
+    });
+    const aw=npAdapter.offsetWidth||56,ah=npAdapter.offsetHeight||68;
+    return {ports,aw,ah,
+      dockX:(npPorts.offsetWidth-aw)/2,
+      dockY:npPorts.offsetHeight-ah-4};
+  }
+  function npMove(x,y,instant){
+    if(!npAdapter)return;
+    npAdapter.style.left='0';npAdapter.style.top='0';
+    npAdapter.style.bottom='auto';
+    npAdapter.classList.toggle('no-anim',!!instant);
+    npAdapter.style.transform='translate('+x+'px,'+y+'px)';
+    if(instant)requestAnimationFrame(()=>
+      npAdapter.classList.remove('no-anim'));
+    npX=x;npY=y;
+  }
+  function npSetUI(){
+    $$('#npPorts .np-port').forEach(b=>{
+      const on=usbState.connected&&usbState.port===b.dataset.port;
+      b.classList.toggle('on',on);
+      b.setAttribute('aria-pressed',String(on));
+      b.setAttribute('aria-label','Puerto '+npName(b.dataset.port)+
+        (on?': expulsar el adaptador':': conectar el adaptador'));
+    });
+    if(npAdapter){
+      npAdapter.classList.toggle('connected',!!usbState.connected);
+      npAdapter.setAttribute('aria-label',usbState.connected
+        ?'Adaptador conectado en '+npName(usbState.port)+
+         ': tócalo o arrástralo fuera para expulsarlo'
+        :'Adaptador: arrástralo a un puerto o toca un puerto para conectarlo');
+    }
+    const st=$('#npState');
+    if(st&&!npBusy)st.textContent=usbState.connected
+      ?npName(usbState.port)+' conectado · toca para expulsar'
+      :'Toca un puerto o arrastra el adaptador';
+  }
+  function npSyncAdapter(force){
+    if(hw.gen!=='next1'||npBusy||npDrag)return;
+    if(!document.body.classList.contains('tray-open'))return;
+    const g=npGeom();if(!g)return;
+    const key=usbState.connected?usbState.port:'dock';
+    if(npAdapter&&usbState.connected)npAdapter.dataset.tip=usbState.port;
+    npSetUI();
+    if(!force&&npPlaced===key&&npX!==null)return;
+    if(usbState.connected&&g.ports[usbState.port])
+      npMove(g.ports[usbState.port].cx-g.aw/2,
+             g.ports[usbState.port].cy-6,true);
+    else npMove(g.dockX,g.dockY,true);
+    npPlaced=key;
+  }
+  window.__npSyncAdapter=npSyncAdapter;
+  function npFinish(msg){
+    npBusy=false;npSetUI();
+    if(msg)toast(msg);
+    if(typeof updateUsbSettingsUI==='function')updateUsbSettingsUI();
+    hwSave();pfSyncActivity();
+  }
+  async function npConnect(port,fromDrag){
+    if(npBusy||!npAdapter)return;
+    if(usbState.connected&&usbState.port===port&&!fromDrag){
+      npEject(false);return;
+    }
+    const g=npGeom();if(!g||!g.ports[port])return;
+    npBusy=true;
+    const st=$('#npState');
+    if(npX===null)npMove(g.dockX,g.dockY,true);
+    /* 1. Si estaba metido (o lo arrastraron), primero sale */
+    if(usbState.connected||fromDrag){
+      if(st)st.textContent='Sacando el adaptador…';
+      npMove(npX,g.dockY,false);
+      await npWait(480);
+      if(usbState.connected){
+        usbState.connected=false;usbState.port=null;npSetUI();
+      }
+    }
+    /* 2. Se mueve hasta quedar bajo el puerto elegido */
+    if(st)st.textContent='Llevando el adaptador al puerto '+npName(port)+'…';
+    npMove(g.ports[port].cx-g.aw/2,g.dockY,false);
+    await npWait(480);
+    /* 3. Gira su punta: Lightning por un lado, USB-C por el otro */
+    if(npAdapter.dataset.tip!==port){
+      if(st)st.textContent='Girando la punta a '+npName(port)+'…';
+      npAdapter.dataset.tip=port;
+      await npWait(380);
+    }
+    /* 4. Y se mete en el puerto */
+    if(st)st.textContent='Conectando en '+npName(port)+'…';
+    npMove(g.ports[port].cx-g.aw/2,g.ports[port].cy-6,false);
+    await npWait(480);
+    usbState.connected=true;usbState.port=port;npPlaced=port;
+    if(hw.vibrate&&navigator.vibrate){try{navigator.vibrate(10);}catch(e){}}
+    npFinish(npName(port)+' conectado · '+usbModeName(usbState.mode));
+  }
+  async function npEject(fromDrag){
+    if(npBusy||!npAdapter||!usbState.connected)return;
+    const g=npGeom();if(!g)return;
+    const name=npName(usbState.port);
+    npBusy=true;
+    const st=$('#npState');
+    if(!fromDrag){
+      if(st)st.textContent='Sacando el adaptador…';
+      npMove(npX===null?g.dockX:npX,g.dockY,false);
+      await npWait(480);
+    }
+    usbState.connected=false;usbState.port=null;npSetUI();
+    if(st)st.textContent='Guardando el adaptador en su hueco…';
+    npMove(g.dockX,g.dockY,false);
+    await npWait(480);
+    npPlaced='dock';
+    npFinish(name+' expulsado de forma segura');
+  }
+  $$('#npPorts .np-port').forEach(b=>b.addEventListener('click',()=>{
+    npConnect(b.dataset.port,false);
+  }));
+  const npClose=$('#npClose');
+  if(npClose)npClose.addEventListener('click',()=>hwToggleTray(false));
+  /* Arrastrar el adaptador con el dedo hasta un puerto */
+  if(npAdapter){
+    npAdapter.addEventListener('pointerdown',e=>{
+      if(npBusy||hw.gen!=='next1')return;
+      npSyncAdapter(false);
+      if(npX===null)return;
+      const rect=npPorts.getBoundingClientRect();
+      const scale=npPorts.offsetWidth?rect.width/npPorts.offsetWidth:1;
+      npDrag={id:e.pointerId,sx:e.clientX,sy:e.clientY,
+        x:npX,y:npY,scale:scale||1,moved:false};
+      npAdapter.classList.add('dragging');
+      try{npAdapter.setPointerCapture(e.pointerId);}catch(err){}
+      e.preventDefault();
+    });
+    npAdapter.addEventListener('pointermove',e=>{
+      if(!npDrag||e.pointerId!==npDrag.id)return;
+      const dx=(e.clientX-npDrag.sx)/npDrag.scale;
+      const dy=(e.clientY-npDrag.sy)/npDrag.scale;
+      if(Math.abs(dx)+Math.abs(dy)>7)npDrag.moved=true;
+      if(npDrag.moved)npMove(npDrag.x+dx,npDrag.y+dy,false);
+    });
+    const npDragEnd=e=>{
+      if(!npDrag||e.pointerId!==npDrag.id)return;
+      const moved=npDrag.moved;npDrag=null;
+      npAdapter.classList.remove('dragging');
+      if(!moved){
+        if(usbState.connected)npEject(false);
+        else{
+          const st=$('#npState');
+          if(st)st.textContent='Toca un puerto o arrastra el adaptador hasta él';
+        }
+        return;
+      }
+      const g=npGeom();if(!g)return;
+      const tipCx=npX+g.aw/2,tipY=npY+7;
+      const target=Object.keys(g.ports).find(port=>
+        Math.abs(tipCx-g.ports[port].cx)<60&&
+        tipY<g.ports[port].cy+66&&tipY>g.ports[port].cy-44);
+      if(target){
+        if(usbState.connected&&usbState.port===target){
+          npMove(g.ports[target].cx-g.aw/2,g.ports[target].cy-6,false);
+        }else npConnect(target,true);
+      }else if(usbState.connected){
+        npEject(true);
+      }else{
+        npMove(g.dockX,g.dockY,false);npPlaced='dock';
+      }
+    };
+    npAdapter.addEventListener('pointerup',npDragEnd);
+    npAdapter.addEventListener('pointercancel',npDragEnd);
+    npAdapter.addEventListener('click',e=>{
+      if(e.detail!==0)return; /* teclado: Enter o Espacio */
+      if(usbState.connected)npEject(false);
+      else npConnect(npAdapter.dataset.tip||'lightning',false);
+    });
+  }
+  window.addEventListener('resize',()=>{
+    if(hw.gen==='next1'&&document.body.classList.contains('tray-open'))
+      npSyncAdapter(true);
+  });
+  /* Las funciones del panel de abajo: las mismas del panel
+     rapido, sin duplicar la logica */
+  $$('[data-np-qs]').forEach(b=>b.addEventListener('click',()=>{
+    const q=$('#quickGrid [data-qs="'+b.dataset.npQs+'"]');
+    if(q)q.click();
+    setTimeout(pfSyncActivity,80);
+  }));
   /* Chips de modo de la pantalla trasera */
   const modeBox=$('#rearModeChips');
   if(modeBox)['clock','notif','camera','music'].forEach(id=>{
@@ -15477,6 +16204,7 @@ function closeInside(){$('#insidePanel').classList.remove('open');}
   });
   $$('[data-gen-btn]').forEach(b=>b.addEventListener('click',()=>{
     const target=b.dataset.genBtn;
+    hwToggleTray(false);
     const refreshSystem=()=>{
       const detail=$('#settingsDetail'),title=$('#settingsTitle');
       if(detail&&!detail.hidden&&title&&
@@ -15733,7 +16461,7 @@ function closeInside(){$('#insidePanel').classList.remove('open');}
       if(document.body.classList.contains('unboxing'))return;
       if(e.pointerType==='mouse'&&e.button!==0)return;
       if(e.target.closest('.hwbtn,#sideTray,input,textarea,select,'+
-        '#winKeyboard,#paintCanvasWrap,[data-no-orbit]'))return;
+        '#winKeyboard,#paintCanvasWrap,#npAdapter,[data-no-orbit]'))return;
       const wrap=$('#flipWrap');if(!wrap)return;
       const r=wrap.getBoundingClientRect();
       if(e.clientY<r.top-8||e.clientY>r.bottom+8)return;
@@ -16370,7 +17098,8 @@ renderHomeWidgets();renderWidgetPicker();setBatteryLevel(batteryLevel);updateAod
     /* Alto que ocupan los controles de abajo (con su zona segura) */
     let reserve=dock?Math.max(64,window.innerHeight-
       dock.getBoundingClientRect().top+14):84;
-    if(document.body.classList.contains('gen3'))reserve+=36;
+    if(document.body.classList.contains('gen3')||
+       document.body.classList.contains('next1'))reserve+=36;
     const designW=document.body.classList.contains('book-open')?828:414;
     const s=Math.min((vw-28)/designW,(vh-reserve)/966,1);
     root.style.setProperty('--fit',Math.max(.2,s).toFixed(4));
@@ -16432,6 +17161,13 @@ persistNow();
     }catch(e){}
   }
   if(!gate)return;
+  try{
+    var now=new Date(),pad=function(n){return (n<10?'0':'')+n;};
+    document.getElementById('pwaClock').textContent=
+      pad(now.getHours())+':'+pad(now.getMinutes());
+    document.getElementById('pwaDate').textContent=
+      pad(now.getDate())+'/'+pad(now.getMonth()+1)+'/'+now.getFullYear();
+  }catch(e){}
 
   var ua=navigator.userAgent||'';
   var uad=navigator.userAgentData||null;
