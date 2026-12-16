@@ -5798,6 +5798,284 @@ body.book-animating #foldBtn,body.book-animating #foldPanelBtn{
   #floatingVertical,.fv-music-card,.fv-music-mini{transition-duration:.01s}
 }
 
+/* ===== Windows Phone 3 Gen: como un iPhone 16, pero Windows =====
+   Cuerpo todo redondeado (sin el corte recto de la derecha del
+   2 Gen), pildora de camaras vertical arriba a la izquierda con
+   la barra del flash de Windows al lado, una pantalla larga
+   aparte a la derecha de la trasera, la barra de la camara
+   frontal en horizontal arriba a la izquierda (el punto de la
+   esquina y los demas puntos en fila: lente, sensores, Wi-Fi,
+   bateria y logo, mostrando todo lo que muestra la vertical,
+   tambien volumen y musica) y el panel abajo, saliendo por
+   donde va el puerto USB-C, que esta ahi mismo. Extras: boton
+   de accion, Control de camara al otro lado y anillo magnetico
+   con el logo de Windows. Por dentro es el mismo sistema del
+   2 Gen (data-gen="13"), con la clase gen3 encima. */
+body.gen3 #phone{border-radius:44px}
+body.gen3[data-case]:not([data-case="none"]) #phone{border-radius:46px}
+body.gen3 #phoneBack,body.gen3[data-case]:not([data-case="none"]) #phoneBack{border-radius:44px}
+body.gen3 .extrude{border-radius:42.8px}
+body.gen3[data-case]:not([data-case="none"]) .extrude{border-radius:44.8px}
+body.gen3 .edge-left,body.gen3 .edge-right{top:38px;bottom:38px}
+body.gen3 .edge-top,body.gen3 .edge-bottom{left:38px;right:38px}
+body.gen3 .edge .tray-slot{display:none}
+
+/* --- Floating horizontal: la barra de arriba a la izquierda --- */
+body.gen3 #phone{--fv-left:5.5cqw;--fv-top:4.2cqw;--fv-w:57cqw;
+  --fv-h:12.4cqw;--fv-safe:19.5cqw;--fv-clear:5cqw}
+body.gen3 #floatingVertical{border-radius:999px;
+  transition:transform .16s ease,box-shadow .25s ease,
+    width .58s cubic-bezier(.22,1.18,.36,1),
+    height .58s cubic-bezier(.22,1.18,.36,1),
+    border-radius .58s cubic-bezier(.22,1.18,.36,1)}
+/* Los puntos en fila: lente en la esquina, sensores, Wi-Fi,
+   bateria y el logo de Windows. Medidas en cqw de la barra
+   (57cqw del telefono), asi no saltan al expandirse. */
+body.gen3 #floatingVertical .fv-lens{left:6.8cqw;top:50%;
+  transform:translateY(-50%);width:10.9cqw;height:10.9cqw}
+.fv-dots,.fv-win{display:none}
+body.gen3 .fv-dots{display:flex;position:absolute;left:19.3cqw;top:50%;
+  transform:translateY(-50%);gap:2.6cqw;transition:opacity .25s ease}
+body.gen3 .fv-dots i{width:2.9cqw;height:2.9cqw;border-radius:50%;
+  background:radial-gradient(circle at 38% 34%,#5b7ea8,#101c30 68%,#02040a);
+  box-shadow:inset 0 0 0 .5cqw rgba(255,255,255,.10)}
+body.gen3 #floatingVertical .fv-status{top:50%;transform:translateY(-50%);
+  width:12.3cqw;height:12.3cqw}
+body.gen3 #fvWifi{left:37.7cqw}
+body.gen3 #fvBattery{left:57cqw}
+body.gen3 .fv-win{display:flex;position:absolute;left:78.9cqw;top:50%;
+  transform:translateY(-50%);width:10.5cqw;height:10.5cqw;
+  transition:opacity .25s ease}
+body.gen3 .fv-win img.ic{width:100%;height:100%}
+body.gen3 #floatingVertical.music .fv-dots,
+body.gen3 #floatingVertical.music .fv-win,
+body.gen3 #floatingVertical.music-open .fv-dots,
+body.gen3 #floatingVertical.music-open .fv-win{opacity:0;pointer-events:none}
+/* Volumen en la barra horizontal: se abre hacia abajo y la
+   linea de volumen va acostada, con su icono y porcentaje. */
+body.gen3 #floatingVertical.vol{height:24.5cqw;border-radius:7cqw}
+body.gen3 #floatingVertical .fv-vol{left:7cqw;top:24.5cqw;right:5cqw;
+  transform:translateY(4cqw);flex-direction:row;align-items:center;
+  gap:5.3cqw}
+body.gen3 #floatingVertical.vol .fv-vol{transform:translateY(0)}
+body.gen3 #floatingVertical .fv-vol-ic{width:11.4cqw;height:11.4cqw}
+body.gen3 #floatingVertical .fv-vol-track{flex:1;width:auto;height:3.3cqw;
+  align-items:stretch}
+body.gen3 #floatingVertical .fv-vol-fill{transform-origin:0 50%}
+body.gen3 #floatingVertical .fv-vol b{font-size:6cqw;min-width:15cqw;
+  text-align:right}
+/* Musica mini en horizontal: portada, ecualizador y play en fila */
+body.gen3 .fv-mini-cover{left:25cqw;top:50%;transform:translateY(-50%);
+  width:16.7cqw;height:16.7cqw;border-radius:4.6cqw}
+body.gen3 .fv-mini-cover:active{transform:translateY(-50%) scale(.92)}
+body.gen3 .fv-mini-eq{left:50cqw;top:50%;transform:translateY(-50%);
+  height:5.5cqw;gap:1.6cqw}
+body.gen3 .fv-mini-eq i{width:2.3cqw;height:5.5cqw}
+body.gen3 .fv-mini-play{left:65.8cqw;top:50%;transform:translateY(-50%);
+  width:15.8cqw;height:15.8cqw}
+body.gen3 .fv-mini-play:active{transform:translateY(-50%) scale(.9)}
+/* El cuadro de musica se abre igual que en el 2 Gen */
+body.gen3 #floatingVertical.music-open{width:82cqw;height:82cqw;
+  border-radius:9cqw}
+/* Zona segura de la barra horizontal: el contenido empieza
+   debajo de ella y la hora vive a su derecha. */
+body.gen3 #statusbar{padding:8cqw 5cqw 4px 64cqw}
+body.gen3 #stSound{display:none}
+body.gen3 #statusbar .sdate{white-space:nowrap}
+body.gen3 #phone .winbar,body.gen3 #phone .camtop,
+body.gen3 #phone .webappbar,body.gen3 #viewer .vhead,
+body.gen3 #phone .exp-tabs{
+  min-height:calc(var(--fv-safe) + 11.5cqw);
+  padding-top:var(--fv-safe);padding-left:5cqw}
+body.gen3 #phone .explorerbar{min-height:0;padding-top:8px;padding-left:14px}
+body.gen3 #home{padding-top:21cqw}
+body.gen3 #lock{padding-top:20cqw}
+
+/* --- Trasera: pildora de camaras + barra del flash + pantalla
+   larga aparte a la derecha, sin meseta que las una --- */
+body.gen3 #plateau{top:0;left:0;right:0;height:100%;
+  background:none;border:none;box-shadow:none}
+body.gen3[data-case]:not([data-case="none"]) #plateau{box-shadow:none}
+body.gen3 #plateau .lens-pill{left:4.2cqw;top:3.6cqw;width:22.5cqw;
+  height:45.5cqw}
+body.gen3 #plateau .lens{width:18.5cqw;height:18.5cqw}
+body.gen3 #plateau .lens1{left:6.2cqw;top:5.6cqw;bottom:auto}
+body.gen3 #plateau .lens2{left:6.2cqw;top:28.6cqw;bottom:auto}
+body.gen3 #rearFlash{left:29.5cqw;top:5.6cqw;width:11cqw;height:41.5cqw}
+body.gen3 #rearFlash .flash-win{top:9.25cqw;width:6.2cqw;height:6.2cqw}
+body.gen3 #rearFlash .flash-mic{top:32.5cqw}
+body.gen3 #flashGlow{background:radial-gradient(60cqw 60cqw at 35% 7.2%,
+  rgba(255,246,200,.38),transparent 65%)}
+body.gen3 .case-camera-lip{top:2.2cqw;left:2.8cqw;right:auto;width:39.5cqw;
+  height:47.5cqw;border-radius:12cqw}
+@media(max-width:619px){
+  body.gen3 .case-camera-lip{top:2.2cqw;height:47.5cqw}
+}
+/* La pantalla larga aparte: alta y angosta, a la derecha */
+body.gen3 #rearScreen{right:4.2cqw;top:3.6cqw;transform:none;
+  width:35cqw;height:172cqw;border-radius:7cqw}
+body.gen3 #rearScreen .rs-ui{padding:4cqw 3.4cqw 3.4cqw}
+body.gen3 .rs-top{font-size:2.9cqw;gap:1.2cqw}
+body.gen3 .rs-top .rs-logo{width:3.6cqw;height:3.6cqw}
+body.gen3 .rs-top [data-i18n="rearBatt"]{display:none}
+body.gen3 .rs-power{width:6.4cqw;height:6.4cqw}
+body.gen3 .rs-clock{font-size:8.2cqw}
+body.gen3 .rs-date{font-size:3.4cqw}
+body.gen3 .rs-batt{display:flex;align-items:center;flex-wrap:wrap;gap:1.6cqw;
+  margin-top:3cqw;font-size:3.2cqw;font-weight:650}
+body.gen3 .rs-batt .bar{flex:1 1 100%;order:3;height:1.9cqw}
+body.gen3 .rs-notif{padding:2.2cqw;gap:1.8cqw;border-radius:3.6cqw}
+body.gen3 .rs-notif .nic{width:6cqw;height:6cqw}
+body.gen3 .rs-notif b{font-size:3.3cqw}
+body.gen3 .rs-notif small{font-size:3cqw;max-width:none;white-space:normal}
+body.gen3 .rs-notif .ntime{display:none}
+body.gen3 .rs-pane[data-rear-pane="music"].show{display:flex;
+  flex-direction:column;align-items:center;justify-content:center;
+  text-align:center}
+body.gen3 .rs-music-art{width:16cqw;height:16cqw;border-radius:4.5cqw}
+body.gen3 .rs-music-title{font-size:4cqw;margin-top:2.4cqw;text-align:center}
+body.gen3 .rs-music-sub{font-size:3.4cqw;text-align:center}
+body.gen3 .rs-progress{width:100%;margin-top:2.6cqw}
+body.gen3 .rs-transport{justify-content:center;margin-top:2.6cqw}
+body.gen3 .rs-modes{gap:1.2cqw}
+body.gen3 .rs-modes button{width:6.8cqw;height:6.4cqw}
+body.gen3 .rs-modes img.ic{width:5cqw;height:5cqw}
+/* Logo dentro del anillo magnetico, abajo a la izquierda */
+#magRing{display:none}
+body.gen3 #magRing{display:block;position:absolute;z-index:3;
+  left:20.5cqw;top:70%;width:36cqw;height:36cqw;border-radius:50%;
+  transform:translate(-50%,-50%);pointer-events:none;
+  border:1.5cqw solid rgba(245,248,252,.85);
+  box-shadow:0 2cqw 6cqw rgba(10,30,70,.20),
+    inset 0 1px 3px rgba(10,30,70,.16),
+    inset 0 0 0 1px rgba(10,25,55,.10)}
+body.gen3 #magRing::after{content:"";position:absolute;left:50%;
+  bottom:-6.5cqw;transform:translateX(-50%);width:3.2cqw;height:5.5cqw;
+  border-radius:99px;background:rgba(245,248,252,.85);
+  box-shadow:0 2px 8px rgba(10,30,70,.16)}
+body.gen3 #backLogo{left:20.5cqw;top:70%;width:15cqw;height:15cqw}
+body.gen3 #caseRing{left:20.5cqw;top:70%;width:38cqw;height:38cqw}
+
+/* --- Botones como los del iPhone 16: accion y volumen a la
+   izquierda, encendido y Control de camara a la derecha --- */
+body.gen3 #hwFunction{top:11.5%;height:38px}
+body.gen3 #hwVolUp,body.gen3 #hwVolDown{left:auto;right:100%;
+  margin-left:0;margin-right:-4px}
+body.gen3 #hwVolUp{top:17%;height:56px}
+body.gen3 #hwVolDown{top:calc(17% + 62px);height:56px}
+body.gen3 #hwVolUp:active,body.gen3 #hwVolDown:active{
+  transform:translateX(1.8px)}
+body.gen3 #hwVolUp .bf-side,body.gen3 #hwVolDown .bf-side{left:28px;
+  transform:rotateY(-90deg) translateZ(3.5px)}
+body.gen3 #hwVolUp .bf-front,body.gen3 #hwVolDown .bf-front{left:24.5px;
+  transform:translateZ(calc(var(--btn-depth)/2))}
+body.gen3 #hwVolUp .bf-back,body.gen3 #hwVolDown .bf-back{left:24.5px;
+  transform:translateZ(calc(var(--btn-depth)/-2)) rotateY(180deg)}
+body.gen3 #hwPower{top:17.5%}
+#hwCamControl{top:63%;height:68px;display:none}
+body.gen3 #hwCamControl{display:block}
+#hwCamControl .bf-side{background:linear-gradient(90deg,
+  color-mix(in srgb,var(--frame,#d8d5cc) 62%,#0b1018),
+  color-mix(in srgb,var(--frame,#d8d5cc) 88%,#ffffff) 30%,
+  var(--frame,#d8d5cc) 55%,
+  color-mix(in srgb,var(--frame,#d8d5cc) 66%,#0b1018))}
+@media(max-width:619px){
+  body.gen3 #hwVolUp .bf-side,body.gen3 #hwVolDown .bf-side{left:18px}
+  body.gen3 #hwVolUp .bf-front,body.gen3 #hwVolUp .bf-back,
+  body.gen3 #hwVolDown .bf-front,body.gen3 #hwVolDown .bf-back{left:14.5px}
+  body.gen3 #hwVolUp,body.gen3 #hwVolDown{margin-right:-24px}
+}
+
+/* --- El panel abajo, en el puerto USB: sale deslizandose por
+   el borde inferior, justo donde va el USB-C, y el puerto
+   esta ahi mismo, en la parte de arriba del panel. --- */
+body.gen3 #hwTrayBtn{left:50%;right:auto;top:100%;width:104px;height:34px;
+  margin:-7px 0 0;transform:translateX(-50%);z-index:9}
+body.gen3 #hwTrayBtn .bf{display:none}
+.tray-handle{display:none}
+body.gen3 .tray-handle{display:flex;align-items:center;justify-content:center;
+  gap:9px;width:100%;height:100%;border-radius:99px;
+  background:linear-gradient(180deg,#5aa2ff,#0a5cff 55%,#063f9e);
+  box-shadow:0 6px 18px rgba(0,60,180,.45),inset 0 1px 0 rgba(255,255,255,.55)}
+body.gen3 .tray-handle .usb-slot{width:34px;height:11px;border-radius:6px;
+  background:#04060a;position:relative;flex:none;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.28),
+    inset 0 3px 5px rgba(0,0,0,.9)}
+body.gen3 .tray-handle .usb-slot::after{content:"";position:absolute;
+  left:50%;top:50%;width:20px;height:3px;transform:translate(-50%,-50%);
+  border-radius:2px;background:#39434f}
+body.gen3 .tray-handle .tray-chev2{width:8px;height:8px;flex:none;
+  border-right:2.5px solid #fff;border-bottom:2.5px solid #fff;
+  transform:translateY(-2px) rotate(45deg);
+  transition:transform .4s cubic-bezier(.32,.72,.24,1)}
+body.gen3.tray-open .tray-handle .tray-chev2{
+  transform:translateY(2px) rotate(225deg)}
+body.gen3 #sideTrayClip{left:4%;right:4%;top:100%;bottom:auto;width:auto;
+  height:0;transition:height .58s cubic-bezier(.32,.72,.24,1)}
+body.gen3.tray-open #sideTrayClip{width:auto;height:152px}
+body.gen3 #sideTray{left:0;top:0;width:100%;height:146px;
+  border-radius:6px 6px 26px 26px;border:1px solid rgba(20,30,50,.14);
+  border-top:none;padding:10px 10px 12px;
+  display:flex;flex-direction:column;
+  transform:translateY(-103%)}
+body.gen3.tray-open #sideTray{transform:none}
+.tray-usb{display:none}
+body.gen3 .tray-usb{display:flex;align-items:center;justify-content:center;
+  gap:9px;flex:none;padding:16px 0 9px;color:var(--body-ink,#16283f);
+  font-size:12px;font-weight:750;letter-spacing:.06em}
+body.gen3 .tray-usb .usb-slot{width:38px;height:12px;border-radius:7px;
+  background:#04060a;position:relative;flex:none;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.35),
+    inset 0 3px 5px rgba(0,0,0,.9),0 1px 0 rgba(255,255,255,.4)}
+body.gen3 .tray-usb .usb-slot::after{content:"";position:absolute;
+  left:50%;top:50%;width:22px;height:3px;transform:translate(-50%,-50%);
+  border-radius:2px;background:#39434f}
+body.gen3 .tray-grid{grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-template-rows:1fr;flex:1;height:auto;min-height:0}
+body.gen3 .tray-tile{justify-content:center;padding:8px 4px}
+body.gen3.tray-open:not(.unboxing) #deviceWrap{
+  transform:translateY(-6%) scale(.84)}
+body.gen3.phone-fullscreen.tray-open:not(.unboxing) #deviceWrap{
+  transform:translateY(-6%) scale(.84)}
+@media(min-width:900px){
+  body.gen3.tray-open:not(.unboxing) #deviceWrap{
+    transform:translateY(-6%) scale(.84)}
+}
+@media(max-width:619px){
+  body.gen3.tray-open:not(.unboxing) #deviceWrap{
+    transform:translateY(-7%) scale(.82)}
+  body.gen3.phone-fullscreen.tray-open:not(.unboxing) #deviceWrap{
+    transform:translateY(-7%) scale(.82)}
+  body.gen3 #hwTrayBtn{width:96px}
+}
+#hwDock{width:max-content}
+body.gen3{padding-bottom:calc(122px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body.gen3 #flipWrap{width:min(414px,calc(100vw - 54px),calc((100dvh - 158px)*.4286))}
+@media(min-width:620px){
+  body.gen3 #flipWrap{width:min(414px,calc((100dvh - 158px)*.4286))}
+}
+@media(max-width:619px){
+  body.gen3{padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  body.gen3 #flipWrap{width:414px}
+}
+body.gen3.phone-fullscreen{padding-bottom:0}
+body.gen3.phone-fullscreen #flipWrap{
+  width:min(100vw,calc(100dvh*.428571));
+  height:min(100dvh,calc(100vw*2.333333))}
+body.gen3.phone-fullscreen #hwDock{left:auto;right:12px;transform:none}
+body.gen3.phone-fullscreen #hwDock:hover,
+body.gen3.phone-fullscreen #hwDock:focus-within,
+body.gen3.phone-fullscreen #hwDock.dock-awake{transform:none}
+/* Con cuatro modelos, las etiquetas cortas entran antes */
+@media(max-width:1180px){
+  .gen-full{display:none}
+  .gen-short{display:inline}
+}
+@media(prefers-reduced-motion:reduce){
+  body.gen3 #sideTrayClip,body.gen3 .tray-handle .tray-chev2{
+    transition-duration:.01s}
+}
+
 </style>
 
 </head>
@@ -5841,6 +6119,7 @@ try{
   <div id="phoneShadow" aria-hidden="true"></div>
   <div id="sideTrayClip" aria-hidden="true">
     <div id="sideTray" role="group" aria-label="Panel lateral" inert>
+      <div class="tray-usb" aria-hidden="true"><span class="usb-slot"></span><span>USB-C</span></div>
       <div class="tray-grid">
         <button class="tray-tile" id="trayFlash" aria-pressed="false"><span data-icon="flash"></span><span data-i18n="trayFlash">Linterna</span></button>
         <button class="tray-tile" id="trayRear" aria-pressed="false"><span data-icon="monitor"></span><span data-i18n="rearScreen">Pantalla trasera</span></button>
@@ -5867,7 +6146,7 @@ try{
   <div class="wallpaper" id="wallpaper" aria-hidden="true"><img class="wallimg" data-asset="wallpaper.webp" alt="" draggable="false" decoding="async" fetchpriority="high"><img class="wallimg wallimg-dark" data-asset="wallpaper-dark.webp" alt="" draggable="false" decoding="async"><div class="walltint"></div></div>
   <div id="flashlightGlow"></div>
   <div id="bookCrease" aria-hidden="true"></div>
-  <div id="floatingVertical" role="button" tabindex="0" aria-label="Floating vertical: Captura de pantalla" title="Floating vertical"><span class="fv-lens" aria-hidden="true"></span><span class="fv-status" id="fvWifi" data-icon="wifi" aria-hidden="true"></span><span class="fv-status" id="fvBattery" data-icon="battery" aria-hidden="true"></span><span class="fv-vol" aria-hidden="true"><span class="fv-vol-ic" data-icon="volume"></span><span class="fv-vol-track"><i class="fv-vol-fill" id="fvVolFill"></i></span><b id="fvVolText">70%</b></span><span class="fv-music-mini"><button class="fv-mini-cover" id="fvMiniCover" type="button" aria-label="Abrir el reproductor"></button><span class="fv-mini-eq" aria-hidden="true"><i></i><i></i><i></i></span><button class="fv-mini-play" id="fvMiniPlay" type="button" aria-label="Reproducir o pausar"></button></span><span class="fv-music-card" id="fvMusicCard"><button class="fv-card-close" id="fvCardClose" type="button" aria-label="Cerrar el reproductor" data-icon="close"></button><span class="fv-card-top"><span class="fv-card-cover" id="fvCardCover"></span><span class="fv-card-text"><span class="fv-card-title" id="fvCardTitle"></span><span class="fv-card-artist" id="fvCardArtist" style="display:block"></span></span><span class="fv-card-eq" aria-hidden="true"><i></i><i></i><i></i></span></span><span class="fv-progress" id="fvProgress"><i id="fvProgressFill"></i></span><span class="fv-times"><span id="fvTimeCur">0:00</span><span id="fvTimeDur">0:00</span></span><span class="fv-controls"><button class="fv-ctl-side" id="fvPrev" type="button" aria-label="Canción anterior" data-icon="prev"></button><button class="fv-ctl-play" id="fvPlay" type="button" aria-label="Reproducir o pausar"></button><button class="fv-ctl-side" id="fvNext" type="button" aria-label="Canción siguiente" data-icon="next"></button></span></span></div>
+  <div id="floatingVertical" role="button" tabindex="0" aria-label="Floating vertical: Captura de pantalla" title="Floating vertical"><span class="fv-lens" aria-hidden="true"></span><span class="fv-status" id="fvWifi" data-icon="wifi" aria-hidden="true"></span><span class="fv-status" id="fvBattery" data-icon="battery" aria-hidden="true"></span><span class="fv-dots" aria-hidden="true"><i></i><i></i></span><span class="fv-win" data-icon="winlogo" aria-hidden="true"></span><span class="fv-vol" aria-hidden="true"><span class="fv-vol-ic" data-icon="volume"></span><span class="fv-vol-track"><i class="fv-vol-fill" id="fvVolFill"></i></span><b id="fvVolText">70%</b></span><span class="fv-music-mini"><button class="fv-mini-cover" id="fvMiniCover" type="button" aria-label="Abrir el reproductor"></button><span class="fv-mini-eq" aria-hidden="true"><i></i><i></i><i></i></span><button class="fv-mini-play" id="fvMiniPlay" type="button" aria-label="Reproducir o pausar"></button></span><span class="fv-music-card" id="fvMusicCard"><button class="fv-card-close" id="fvCardClose" type="button" aria-label="Cerrar el reproductor" data-icon="close"></button><span class="fv-card-top"><span class="fv-card-cover" id="fvCardCover"></span><span class="fv-card-text"><span class="fv-card-title" id="fvCardTitle"></span><span class="fv-card-artist" id="fvCardArtist" style="display:block"></span></span><span class="fv-card-eq" aria-hidden="true"><i></i><i></i><i></i></span></span><span class="fv-progress" id="fvProgress"><i id="fvProgressFill"></i></span><span class="fv-times"><span id="fvTimeCur">0:00</span><span id="fvTimeDur">0:00</span></span><span class="fv-controls"><button class="fv-ctl-side" id="fvPrev" type="button" aria-label="Canción anterior" data-icon="prev"></button><button class="fv-ctl-play" id="fvPlay" type="button" aria-label="Reproducir o pausar"></button><button class="fv-ctl-side" id="fvNext" type="button" aria-label="Canción siguiente" data-icon="next"></button></span></span></div>
 
 
   <!-- BOOT -->
@@ -6597,6 +6876,7 @@ try{
     </div>
     <div id="backHalf">
     <span class="case-camera-lip" aria-hidden="true"></span>
+    <span id="magRing" aria-hidden="true"></span>
     <div id="caseRing" aria-hidden="true"></div>
     <div id="origModule" aria-hidden="true">
       <span class="lens-pill" aria-hidden="true"></span>
@@ -6680,7 +6960,8 @@ try{
   <button class="hwbtn right" id="hwVolUp" aria-label="Subir volumen"><span class="bf bf-side" aria-hidden="true"></span><span class="bf bf-front" aria-hidden="true"></span><span class="bf bf-back" aria-hidden="true"></span></button>
   <button class="hwbtn right" id="hwVolDown" aria-label="Bajar volumen"><span class="bf bf-side" aria-hidden="true"></span><span class="bf bf-front" aria-hidden="true"></span><span class="bf bf-back" aria-hidden="true"></span></button>
   <button class="hwbtn right" id="hwPower" aria-label="Botón de encendido"><span class="bf bf-side" aria-hidden="true"></span><span class="bf bf-front" aria-hidden="true"></span><span class="bf bf-back" aria-hidden="true"></span></button>
-  <button class="hwbtn right" id="hwTrayBtn" aria-label="Panel lateral" aria-expanded="false" aria-controls="sideTray"><span class="bf bf-side" aria-hidden="true"></span><span class="bf bf-front" aria-hidden="true"></span><span class="bf bf-back" aria-hidden="true"></span></button>
+  <button class="hwbtn right" id="hwCamControl" aria-label="Control de cámara"><span class="bf bf-side" aria-hidden="true"></span><span class="bf bf-front" aria-hidden="true"></span><span class="bf bf-back" aria-hidden="true"></span></button>
+  <button class="hwbtn right" id="hwTrayBtn" aria-label="Panel lateral" aria-expanded="false" aria-controls="sideTray"><span class="bf bf-side" aria-hidden="true"></span><span class="bf bf-front" aria-hidden="true"></span><span class="bf bf-back" aria-hidden="true"></span><span class="tray-handle" aria-hidden="true"><span class="usb-slot"></span><span class="tray-chev2"></span></span></button>
 </div>
 </div>
 <!-- Controles fuera del telefono: generacion y personalizar.
@@ -6691,6 +6972,7 @@ try{
     <button data-gen-btn="original"><span class="gen-full">Windows Phone</span><span class="gen-short">Phone</span></button>
     <button data-gen-btn="13"><span class="gen-full">Windows Phone 2 Gen</span><span class="gen-short">2 Gen</span></button>
     <button data-gen-btn="book"><span class="gen-full">Windows Book 1 Gen</span><span class="gen-short">Book</span></button>
+    <button data-gen-btn="gen3"><span class="gen-full">Windows Phone 3 Gen</span><span class="gen-short">3 Gen</span></button>
   </div>
   <button class="hw-dock-btn" id="foldBtn" aria-label="Abrir el Book" aria-pressed="false" hidden>
     <span class="dic" data-icon="expand"></span><span class="ctext" id="foldLabel">Abrir el Book</span>
@@ -6719,6 +7001,7 @@ try{
         <button class="hw-chip" data-gen-btn="original">Windows Phone</button>
         <button class="hw-chip" data-gen-btn="13">Windows Phone 2 Gen</button>
         <button class="hw-chip" data-gen-btn="book">Windows Book 1 Gen</button>
+        <button class="hw-chip" data-gen-btn="gen3">Windows Phone 3 Gen</button>
       </div>
       <p class="hw-note" id="genNote"></p>
     </div>
@@ -9043,7 +9326,7 @@ function updateMusicUI(){
     const tc=$('#fvTimeCur');if(tc)tc.textContent=fmt(pos);
     const td=$('#fvTimeDur');if(td)td.textContent=fmt(t.dur);
     if(musicLoaded)fv.setAttribute('aria-label',
-      'Floating vertical · '+t.title+' — '+t.artist);
+      floatingName()+' · '+t.title+' — '+t.artist);
   }
   renderTrack();
 }
@@ -10538,7 +10821,7 @@ function settingsBody(id){
       ?infoRow('fingerprint','Sin PIN ni huella','','')
       :toggleRow('hello','fingerprint','Windows Hello','Sign in with your fingerprint',SET.hello))
     +(laterNoLock?'':toggleRow('faceUnlock','cameraSolid','Desbloqueo facial',
-      isGen13()?'Con la cámara de la Floating vertical al deslizar':'Floating vertical es del Windows Phone 2 Gen y del Windows Book 1 Gen',SET.faceUnlock))
+      isGen13()?'Con la cámara de la '+floatingName()+' al deslizar':'Floating vertical es del Windows Phone 2 Gen, del Windows Book 1 Gen y en horizontal del Windows Phone 3 Gen',SET.faceUnlock))
     +'<div class="card setrow"><span class="ric">'+P.lock+'</span>'
     +'<span class="rt"><b>PIN</b><small>'+(hasPin()
       ?'Windows Hello PIN activado'
@@ -12260,6 +12543,8 @@ function functionActionName(id){
   const a=FUNCTION_ACTIONS.find(x=>x.id===id);return a?a.name:'Linterna';
 }
 function isGen13(){return document.body.dataset.gen==='13';}
+function isGen3(){return document.body.classList.contains('gen3');}
+function floatingName(){return isGen3()?'Floating horizontal':'Floating vertical';}
 function effectiveFunctionAction(){
   return (isGen13()&&!REDUCED_FUNCTION_IDS.includes(functionAction))
     ?'flashlight':functionAction;
@@ -12271,15 +12556,16 @@ function actionRowsHTML(actions,current,attr,label){
     +'<small>'+a.desc+'</small></span><span class="radio"></span></button>').join('');
 }
 function floatingVerticalGroupHTML(){
-  if(!isGen13())return '<div class="setgroup"><h3>Floating vertical</h3>'
+  const fn=floatingName();
+  if(!isGen13())return '<div class="setgroup"><h3>'+fn+'</h3>'
     +'<div class="card setrow"><span class="ric">'+P.cameraSolid+'</span>'
-    +'<span class="rt"><b>Floating vertical</b>'
-    +'<small>Floating vertical es del Windows Phone 2 Gen y del Windows Book 1 Gen</small></span></div></div>';
-  return '<div class="setgroup"><h3>Floating vertical</h3>'
+    +'<span class="rt"><b>'+fn+'</b>'
+    +'<small>Floating vertical es del Windows Phone 2 Gen, del Windows Book 1 Gen y en horizontal del Windows Phone 3 Gen</small></span></div></div>';
+  return '<div class="setgroup"><h3>'+fn+'</h3>'
     +'<div class="card setrow"><span class="ric">'+P.cameraSolid+'</span><span class="rt">'
-    +'<b>Floating vertical</b><small>Al tocarla · '
+    +'<b>'+fn+'</b><small>Al tocarla · '
     +'<b id="fvCurrentName">'+functionActionName(floatingAction)+'</b></small></span></div>'
-    +actionRowsHTML(FLOATING_ACTIONS,floatingAction,'data-fv-action','Floating vertical')
+    +actionRowsHTML(FLOATING_ACTIONS,floatingAction,'data-fv-action',fn)
     +'</div>';
 }
 function functionButtonGroupHTML(){
@@ -12300,8 +12586,8 @@ function updateFloatingVerticalUI(){
   const a=FUNCTION_ACTIONS.find(x=>x.id===floatingAction)||FLOATING_ACTIONS[0];
   const icon=fv.querySelector('.fv-icon');
   if(icon)icon.innerHTML=P[a.icon]||'';
-  fv.setAttribute('aria-label','Floating vertical: '+a.name);
-  fv.title='Floating vertical · '+a.name;
+  fv.setAttribute('aria-label',floatingName()+': '+a.name);
+  fv.title=floatingName()+' · '+a.name;
   if(window.__musicUiSync)window.__musicUiSync();
 }
 /* El wifi de la isla refleja el de la barra de estado (apagado = tenue) */
@@ -12351,7 +12637,7 @@ function bindFunctionUsbSettings(){
       x.classList.toggle('sel',x.dataset.fvAction===floatingAction));
     const cur=$('#fvCurrentName');if(cur)cur.textContent=functionActionName(floatingAction);
     updateFloatingVerticalUI();pulseFloatingVertical();saveState();
-    toast('Floating vertical: '+functionActionName(floatingAction));
+    toast(floatingName()+': '+functionActionName(floatingAction));
   }));
   $$('#settingsDetailBody [data-fn-action]').forEach(b=>b.addEventListener('click',()=>{
     functionAction=b.dataset.fnAction;
@@ -12465,7 +12751,7 @@ function showVolHud(){
   if(isGen13()){
     const fv=$('#floatingVertical');if(!fv)return;
     $('#fvVolText').textContent=v+'%';
-    $('#fvVolFill').style.transform='scaleY('+(silentMode?0:v/100)+')';
+    $('#fvVolFill').style.transform=(isGen3()?'scaleX(':'scaleY(')+(silentMode?0:v/100)+')';
     const fic=fv.querySelector('.fv-vol-ic');
     if(fic)fic.style.opacity=(silentMode||v===0)?.35:1;
     fv.classList.remove('music-open');
@@ -12940,7 +13226,7 @@ function runFloatingVerticalAction(){
   pulseFloatingVertical();
   if(current==='lock'&&powerState==='on'&&!pinSheetIsOpen()
      &&typeof tryFaceUnlock==='function'&&tryFaceUnlock('floating'))return;
-  runConfiguredAction(floatingAction,'Floating vertical');
+  runConfiguredAction(floatingAction,floatingName());
 }
 
 /* Botones fisicos: encendido (corto/largo), volumen (mantener repite), funcion */
@@ -13851,6 +14137,11 @@ const I18N_PAIRS=[
 ['Botón de función: Bloquear','Function button: Lock'],
 ['Al tocarla ·','When tapped ·'],['Al tocarla','When tapped'],
 ['Floating vertical es del Windows Phone 2 Gen y del Windows Book 1 Gen','Floating vertical belongs to Generation 13'],
+['Floating horizontal','Floating horizontal'],['Panel inferior','Bottom panel'],
+['Control de cámara','Camera Control'],['Control de cámara · Cámara','Camera Control · Camera'],
+['Floating horizontal: Captura de pantalla','Floating horizontal: Screenshot'],
+['Floating horizontal: Cámara','Floating horizontal: Camera'],
+['Floating horizontal · Cámara','Floating horizontal · Camera'],
 ['Enciende o apaga la linterna','Turn the flashlight on or off'],
 ['Abre la app Cámara','Open the Camera app'],
 ['Guarda una captura en Fotos','Save a screenshot to Photos'],
@@ -14285,7 +14576,7 @@ try{(function win11Vertical(){
    cuero, magnetico), linterna trasera y mas. Se guarda con el
    resto del estado del telefono. */
 const HW_T_ES={
-  flip:'Voltear',original:'Windows Phone',gen13:'Windows Phone 2 Gen',book:'Windows Book 1 Gen',customize:'Color y case',
+  flip:'Voltear',original:'Windows Phone',gen13:'Windows Phone 2 Gen',book:'Windows Book 1 Gen',gen3:'Windows Phone 3 Gen',customize:'Color y case',
   inside:'Por dentro',insideTitle:'Verlo por dentro',insideSub:'Todos los componentes del teléfono',
   insideHint:'Toca un componente para ver qué es y para qué sirve. Están ordenados de la pantalla a la carcasa trasera.',
   foldTitle:'Doblar el Book',foldSub:'Se abre por la mitad, como un libro',
@@ -14294,7 +14585,7 @@ const HW_T_ES={
   caseTitle:'Case',rearScreen:'Pantalla trasera',rearPower:'Prendida',
   rearPowerSub:'Tócala atrás para prenderla o apagarla',brightness:'Brillo',
   alwaysOn:'Siempre encendida',alwaysOnSub:'No se atenúa sola',
-  rearOnly:'La pantalla trasera es del Windows Phone 2 Gen y del Windows Book 1 Gen.',extras:'Extras',
+  rearOnly:'La pantalla trasera es del Windows Phone 2 Gen, del Windows Book 1 Gen y la larga del Windows Phone 3 Gen.',extras:'Extras',
   flashlight:'Linterna trasera',flashlightSub:'La cápsula negra con el logo de Windows',
   vibrate:'Vibrar al voltear',vibrateSub:'Doble toque atrás también voltea',
   rearCamRow:'Cámara en la pantalla trasera',rearCamRowSub:'Para selfies con las cámaras de atrás',
@@ -14303,15 +14594,16 @@ const HW_T_ES={
   notifPhone:'Sin llamadas perdidas',photoSaved:'Foto guardada',
   gen13Note:'Esquinas suaves, meseta con dos cámaras, flash con el logo de Windows y pantalla trasera que se prende.',
   bookNote:'El mismo Windows Phone 2 Gen, pero se dobla por la mitad como un libro: ábrelo y la pantalla se hace el doble de ancha.',
+  gen3Note:'Como un iPhone 16, pero Windows: sin corte recto, barra del flash con el logo, pantalla larga aparte atrás, Floating horizontal arriba y el panel abajo en el puerto USB-C.',
   origNote:'El de siempre: módulo de cámaras clásico con flash de logo de Windows, sin pantalla trasera.',
   rearOnMsg:'Pantalla trasera encendida',rearOffMsg:'Pantalla trasera apagada',
-  tray:'Panel',trayLabel:'Panel lateral',trayFlash:'Linterna',trayCam:'Cámara',dragHint:'Arrastra el teléfono para girarlo',fullscreen:'Pantalla completa',exitFullscreen:'Salir de pantalla completa',
+  tray:'Panel',trayLabel:'Panel lateral',trayBottomLabel:'Panel inferior',trayFlash:'Linterna',trayCam:'Cámara',dragHint:'Arrastra el teléfono para girarlo',fullscreen:'Pantalla completa',exitFullscreen:'Salir de pantalla completa',
   flashOnMsg:'Linterna encendida',flashOffMsg:'Linterna apagada',
   modes:{clock:'Reloj',notif:'Notificaciones',camera:'Cámara',music:'Música'},
   cases:{none:'Sin case',clear:'Transparente',silicone:'Silicona',leather:'Cuero',magnetic:'Magnético'}
 };
 const HW_T_EN={
-  flip:'Flip',original:'Windows Phone',gen13:'Windows Phone 2 Gen',book:'Windows Book 1 Gen',customize:'Color & case',
+  flip:'Flip',original:'Windows Phone',gen13:'Windows Phone 2 Gen',book:'Windows Book 1 Gen',gen3:'Windows Phone 3 Gen',customize:'Color & case',
   inside:'Inside',insideTitle:'See it inside',insideSub:'Every component of the phone',
   insideHint:'Tap a component to see what it is and what it does. They are ordered from the screen to the back cover.',
   foldTitle:'Fold the Book',foldSub:'It opens in half, like a book',
@@ -14320,7 +14612,7 @@ const HW_T_EN={
   caseTitle:'Case',rearScreen:'Rear screen',rearPower:'On',
   rearPowerSub:'Tap it on the back to turn it on or off',brightness:'Brightness',
   alwaysOn:'Always on',alwaysOnSub:'It does not dim by itself',
-  rearOnly:'The rear screen belongs to Windows Phone 2 Gen and Windows Book 1 Gen.',extras:'Extras',
+  rearOnly:'The rear screen belongs to Windows Phone 2 Gen, Windows Book 1 Gen and, long, to Windows Phone 3 Gen.',extras:'Extras',
   flashlight:'Rear flashlight',flashlightSub:'The black capsule with the Windows logo',
   vibrate:'Vibrate when flipping',vibrateSub:'Double-tap the back to flip too',
   rearCamRow:'Camera on the rear screen',rearCamRowSub:'For selfies with the rear cameras',
@@ -14329,9 +14621,10 @@ const HW_T_EN={
   notifPhone:'No missed calls',photoSaved:'Photo saved',
   gen13Note:'Soft corners, a plateau with two cameras, a Windows-logo flash and a rear screen that turns on.',
   bookNote:'The same Windows Phone 2 Gen, but it folds in half like a book: open it and the screen becomes twice as wide.',
+  gen3Note:'Like an iPhone 16, but Windows: no straight cut, a Windows-logo flash bar, a long separate rear screen, a horizontal Floating bar on top and the panel below at the USB-C port.',
   origNote:'The classic one: regular camera module with a Windows-logo flash, no rear screen.',
   rearOnMsg:'Rear screen on',rearOffMsg:'Rear screen off',
-  tray:'Panel',trayLabel:'Side panel',trayFlash:'Flashlight',trayCam:'Camera',dragHint:'Drag the phone to turn it',fullscreen:'Full screen',exitFullscreen:'Exit full screen',
+  tray:'Panel',trayLabel:'Side panel',trayBottomLabel:'Bottom panel',trayFlash:'Flashlight',trayCam:'Camera',dragHint:'Drag the phone to turn it',fullscreen:'Full screen',exitFullscreen:'Exit full screen',
   flashOnMsg:'Flashlight on',flashOffMsg:'Flashlight off',
   modes:{clock:'Clock',notif:'Notifications',camera:'Camera',music:'Music'},
   cases:{none:'No case',clear:'Clear',silicone:'Silicone',leather:'Leather',magnetic:'Magnetic'}
@@ -14372,12 +14665,14 @@ const HW_CASE_COLORS={
   {id:'azulmarino',es:'Azul marino',en:'Navy',c1:'#33507e',c2:'#16283f',edge:'#16283f',ink:'rgba(220,235,255,.82)'},
   {id:'verdeoscuro',es:'Verde oscuro',en:'Dark green',c1:'#2f6b4f',c2:'#14382a',edge:'#14382a',ink:'rgba(220,255,235,.82)'}]
 };
-const HW_DEFAULT={gen:'13',color:'blanco',caseStyle:'none',caseColor:'azul',bookOpen:false,
+const HW_DEFAULT={gen:'gen3',gen3Seen:true,color:'blanco',caseStyle:'none',caseColor:'azul',bookOpen:false,
   rearOn:true,rearMode:'clock',rearBright:100,alwaysOn:false,flash:false,vibrate:true};
 const hw=Object.assign({},HW_DEFAULT,
   (savedState&&savedState.hw&&typeof savedState.hw==='object')?savedState.hw:{});
 if(!HW_COLORS.some(c=>c.id===hw.color))hw.color='blanco';
-if(!['original','13','book'].includes(hw.gen))hw.gen='13';
+if(!['original','13','book','gen3'].includes(hw.gen))hw.gen='gen3';
+/* El telefono nuevo se presenta solo la primera vez */
+if(!hw.gen3Seen){hw.gen='gen3';hw.gen3Seen=true;hw.bookOpen=false;}
 hw.bookOpen=!!hw.bookOpen&&hw.gen==='book';
 if(!['none','clear','silicone','leather','magnetic'].includes(hw.caseStyle))hw.caseStyle='none';
 if(!['clock','notif','camera','music'].includes(hw.rearMode))hw.rearMode='clock';
@@ -14424,7 +14719,8 @@ function hwRearWake(){
 }
 function hwApply(){
   const col=hwColor(),cc=hwCaseColor(),root=document.documentElement.style;
-  document.body.dataset.gen=hw.gen==='book'?'13':hw.gen;
+  document.body.dataset.gen=(hw.gen==='book'||hw.gen==='gen3')?'13':hw.gen;
+  document.body.classList.toggle('gen3',hw.gen==='gen3');
   document.body.classList.toggle('book',hw.gen==='book');
   document.body.classList.toggle('book-open',hw.gen==='book'&&!!hw.bookOpen);
   document.body.dataset.case=hw.caseStyle;
@@ -14442,7 +14738,7 @@ function hwApply(){
       cc.id==='blanco'||cc.id==='amarillo'?'grayscale(1) brightness(.62)':'brightness(0) invert(1)');
   }
   $$('[data-gen-btn]').forEach(b=>b.classList.toggle('sel',b.dataset.genBtn===hw.gen));
-  const gn=$('#genNote');if(gn)gn.textContent=hw.gen==='book'?HW_T.bookNote:hw.gen==='13'?HW_T.gen13Note:HW_T.origNote;
+  const gn=$('#genNote');if(gn)gn.textContent=hw.gen==='book'?HW_T.bookNote:hw.gen==='gen3'?HW_T.gen3Note:hw.gen==='13'?HW_T.gen13Note:HW_T.origNote;
   $$('#colorSwatches .hw-swatch').forEach(b=>
     b.classList.toggle('sel',b.dataset.color===hw.color));
   const cn=$('#colorName');
@@ -14688,11 +14984,12 @@ function hwToggleTray(force){
   const open=typeof force==='boolean'?force:!document.body.classList.contains('tray-open');
   const can=open&&hw.gen!=='original';
   document.body.classList.toggle('tray-open',can);
+  const trayLabel=hw.gen==='gen3'?HW_T.trayBottomLabel:HW_T.trayLabel;
   const b=$('#hwTrayBtn');
-  if(b){b.setAttribute('aria-expanded',String(can));b.setAttribute('aria-label',HW_T.trayLabel);}
+  if(b){b.setAttribute('aria-expanded',String(can));b.setAttribute('aria-label',trayLabel);}
   const clip=$('#sideTrayClip'),tray=$('#sideTray');
   if(clip)clip.setAttribute('aria-hidden',String(!can));
-  if(tray)tray.setAttribute('aria-label',HW_T.trayLabel);
+  if(tray)tray.setAttribute('aria-label',trayLabel);
   if(tray){try{tray.inert=!can;}catch(e){}}
   if(can&&hw.vibrate&&navigator.vibrate){try{navigator.vibrate(10);}catch(e){}}
 }
@@ -14719,11 +15016,12 @@ function hwMusicToggle(force){
 function genDisplayName(){
   try{
     return hw.gen==='book'?'Windows Book 1 Gen'
+      :hw.gen==='gen3'?'Windows Phone 3 Gen'
       :hw.gen==='13'?'Windows Phone 2 Gen':'Windows Phone';
   }catch(e){return 'Windows Phone';}
 }
 function insideComponents(){
-  const book=hw.gen==='book',gen2=hw.gen!=='original';
+  const book=hw.gen==='book',gen3=hw.gen==='gen3',gen2=hw.gen!=='original';
   const list=[
    {id:'pantalla',name:book?'Pantalla flexible':'Pantalla',spec:book?'OLED flexible de 7,6" que se dobla por la mitad':'OLED de 6,7" · 120 Hz',
     color:'linear-gradient(150deg,#38c6ff,#0a5cff)',
@@ -14741,7 +15039,7 @@ function insideComponents(){
    {id:'almacenamiento',name:'Almacenamiento',spec:'256 GB',
     color:'linear-gradient(150deg,#f59e0b,#9a5b00)',
     desc:'El cajón donde se guardan tus fotos, videos, apps y archivos. Esto no se borra al apagar: aquí vive todo lo tuyo.'},
-   {id:'camaras',name:'Cámaras traseras',spec:gen2?'Dos cámaras en la meseta + flash con logo':'Módulo clásico + flash con logo',
+   {id:'camaras',name:'Cámaras traseras',spec:gen3?'Píldora vertical + barra del flash con logo':gen2?'Dos cámaras en la meseta + flash con logo':'Módulo clásico + flash con logo',
     color:'linear-gradient(150deg,#20304a,#05070c)',
     desc:'Los dos ojos de atrás, unidos en su píldora redonda dentro de la meseta. Al lado va el flash con el logo de Windows, que también es la linterna.'},
    {id:'bateria',name:book?'Dos baterías':'Batería',spec:book?'Una en cada mitad · 5 600 mAh en total':'5 000 mAh',
@@ -14772,12 +15070,26 @@ function insideComponents(){
     color:'linear-gradient(150deg,#e2e8f0,#94a3b8)',
     desc:'El mecanismo del centro que deja abrir y cerrar el Book miles de veces. Adentro lleva engranajes pequeños y los cables que cruzan de una mitad a la otra sin romperse.'});
   if(gen2)list.push(
-   {id:'trasera',name:'Pantalla trasera',spec:'Reloj, avisos, cámara y música',
+   {id:'trasera',name:gen3?'Pantalla larga trasera':'Pantalla trasera',
+    spec:gen3?'Larga y aparte, a la derecha':'Reloj, avisos, cámara y música',
     color:'linear-gradient(150deg,#111827,#000000)',
-    desc:'La pantallita negra de atrás, junto a las cámaras. Se prende tocándola y muestra la hora, las notificaciones, la cámara para selfies y la música.'},
-   {id:'floating',name:'Floating vertical',spec:'Cámara frontal + Wi-Fi y batería',
+    desc:gen3?'La pantalla larga de atrás, aparte a la derecha de las cámaras. Se prende tocándola y muestra la hora, las notificaciones, la cámara para selfies y la música, todo a lo largo.'
+      :'La pantallita negra de atrás, junto a las cámaras. Se prende tocándola y muestra la hora, las notificaciones, la cámara para selfies y la música.'},
+   {id:'floating',name:gen3?'Floating horizontal':'Floating vertical',
+    spec:gen3?'Barra horizontal: cámara, Wi-Fi y batería':'Cámara frontal + Wi-Fi y batería',
     color:'linear-gradient(150deg,#1f2937,#000000)',
-    desc:'La píldora negra vertical de arriba a la izquierda: lleva la cámara frontal y los iconos de Wi-Fi y batería. Al tocarla hace lo que tú configures.'});
+    desc:gen3?'La barra negra horizontal de arriba a la izquierda: el punto de la esquina es la cámara frontal y en fila van los sensores, el Wi-Fi, la batería y el logo. Muestra lo mismo que la vertical, también el volumen y la música, y al tocarla hace lo que tú configures.'
+      :'La píldora negra vertical de arriba a la izquierda: lleva la cámara frontal y los iconos de Wi-Fi y batería. Al tocarla hace lo que tú configures.'});
+  if(gen3)list.push(
+   {id:'panelusb',name:'Panel inferior y USB-C',spec:'El panel sale por abajo, en el puerto USB',
+    color:'linear-gradient(150deg,#0a5cff,#063f9e)',
+    desc:'Abajo, donde va el puerto USB-C, está el panel: tocas la pastilla azul con el puerto y el panel se desliza hacia afuera por el borde inferior, con la linterna, la pantalla trasera y la cámara. El puerto USB-C está ahí mismo, en el panel.'},
+   {id:'camcontrol',name:'Control de cámara',spec:'Botón de cámara al lado derecho',
+    color:'linear-gradient(150deg,#475569,#1e293b)',
+    desc:'El botón largo de abajo a la derecha, como el del iPhone 16: un toque y se abre la cámara, sin desbloquear.'},
+   {id:'anillo',name:'Anillo magnético',spec:'Carga inalámbrica centrada con imanes',
+    color:'linear-gradient(150deg,#e2e8f0,#94a3b8)',
+    desc:'El círculo de atrás con el logo de Windows en el centro: los imanes pegan el teléfono a la base de carga y a los accesorios magnéticos, siempre centrado.'});
   list.push(
    {id:'carcasa',name:'Carcasa trasera',spec:'Cristal de colores',
     color:'linear-gradient(150deg,var(--body1,#fff),var(--body2,#e7e4db))',
@@ -14799,7 +15111,10 @@ function insideComponents(){
      usb:['USB-C port and SIM','Charging and your line','Charge and connect cables here; the SIM tray sits beside it.'],
      botones:['Physical buttons','Power, volume and function','The real buttons on the sides of the phone.'],
      trasera:['Rear screen','The little screen on the back','Shows the time, notifications, selfie camera and music.'],
-     floating:['Floating vertical','Front camera + Wi-Fi and battery','The vertical black pill at the top left; tap it for your chosen action.'],
+     floating:['Floating bar','Front camera + Wi-Fi and battery','The black bar at the top left; tap it for your chosen action.'],
+     panelusb:['Bottom panel and USB-C','The panel slides out below, at the USB port','Tap the blue pill with the port and the panel slides out of the bottom edge, with the flashlight, rear screen and camera.'],
+     camcontrol:['Camera Control','Camera button on the right side','One tap opens the camera, even from the lock screen.'],
+     anillo:['Magnetic ring','Centred wireless charging','Magnets snap the phone onto the charger and magnetic accessories, always centred.'],
      carcasa:['Back cover','Coloured glass','Protects everything inside and lets wireless charging and signal through.']};
     list.forEach(c=>{const e=EN[c.id];if(e){c.name=e[0];c.spec=e[1];c.desc=e[2];}});
     const scr=list.find(c=>c.id==='pantalla');
@@ -14917,9 +15232,15 @@ function closeInside(){$('#insidePanel').classList.remove('open');}
   }));
   const trayBtn=$('#hwTrayBtn');
   if(trayBtn)trayBtn.addEventListener('click',()=>{
-    /* El panel sale por el lado derecho: de espaldas, primero gira */
-    if(hwFlipped){hwFlip(false);setTimeout(()=>hwToggleTray(true),640);}
+    /* El panel sale por el lado derecho: de espaldas, primero gira.
+       En el 3 Gen sale por abajo y se abre desde cualquier cara. */
+    if(hwFlipped&&hw.gen!=='gen3'){hwFlip(false);setTimeout(()=>hwToggleTray(true),640);}
     else hwToggleTray();
+  });
+  const camControl=$('#hwCamControl');
+  if(camControl)camControl.addEventListener('click',()=>{
+    if(typeof runConfiguredAction==='function')
+      runConfiguredAction('camera','Control de cámara');
   });
   const tFlash=$('#trayFlash');
   if(tFlash)tFlash.addEventListener('click',()=>{
@@ -15571,8 +15892,9 @@ renderHomeWidgets();renderWidgetPicker();setBatteryLevel(batteryLevel);updateAod
     const vh=vv?vv.height:window.innerHeight;
     const dock=$('#hwDock');
     /* Alto que ocupan los controles de abajo (con su zona segura) */
-    const reserve=dock?Math.max(64,window.innerHeight-
+    let reserve=dock?Math.max(64,window.innerHeight-
       dock.getBoundingClientRect().top+14):84;
+    if(document.body.classList.contains('gen3'))reserve+=36;
     const designW=document.body.classList.contains('book-open')?828:414;
     const s=Math.min((vw-28)/designW,(vh-reserve)/966,1);
     root.style.setProperty('--fit',Math.max(.2,s).toFixed(4));
